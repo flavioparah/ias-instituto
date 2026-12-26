@@ -5,7 +5,7 @@
 | | Site do Instituto | Esta landing |
 |---|---|---|
 | Arquivo | `/index.html` (raiz) | `/landing-metas-2027/index.html` |
-| Endereço | institutoias.com | metas2027.institutoias.com |
+| Endereço | institutoias.com | landing.institutoias.com |
 | Aplicação no Coolify | a que já existe | uma nova, só desta landing |
 | Base Directory | `/` | `/landing-metas-2027` |
 
