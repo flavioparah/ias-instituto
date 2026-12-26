@@ -98,11 +98,16 @@ form .btn{width:100%;margin-bottom:12px}
 .falta li span{text-align:right}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
-.porque .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.porque p+p{margin-top:14px}
-@media(max-width:820px){.porque .w{grid-template-columns:minmax(0,1fr);gap:32px}}
-figure svg{width:100%;height:auto}
-figcaption{font-size:15px;margin-top:12px}
+.porque .intro{max-width:640px;font-size:20px}
+.rodas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:40px}
+@media(max-width:820px){.rodas{grid-template-columns:minmax(0,1fr);gap:64px}}
+.rodas figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.rodas svg{width:100%;max-width:440px;height:auto;margin-top:14px}
+.legenda{min-height:3.2em;max-width:400px;margin-top:8px;color:var(--claro)}
+.legenda b{color:var(--ouro);font-weight:500}
+.toca{min-height:44px;padding:0 18px;margin:6px 0 14px;background:none;border:1px solid var(--linha);color:var(--texto);font:400 16px Jost,system-ui,sans-serif;cursor:pointer}
+.toca:hover{border-color:var(--ouro);color:var(--claro)}
+figcaption{max-width:440px}
 
 .oferta{max-width:760px;margin:0 auto;text-align:center}
 .oferta ul{list-style:none;padding:0;margin:28px 0;text-align:left;border-top:1px solid var(--linha)}
@@ -210,33 +215,26 @@ footer p+p{margin-top:8px}
   </div>
 </div></section>
 
-<!-- 3 · POR QUE MUDA -->
-<section class="porque"><div class="w">
-  <div>
-    <h2>Por que o seu signo pode ser outro</h2>
-    <p>O horóscopo comum conta os signos a partir do início da primavera no hemisfério norte. Há cerca de 1.700 anos, esse ponto coincidia com o zodíaco das estrelas.</p>
-    <p>O eixo da Terra gira devagar, e o ponto foi se afastando: cerca de um grau a cada 72 anos. Hoje a diferença passa de 24 graus, quase um signo inteiro.</p>
-    <p>A astrologia védica faz essa correção. Por isso ela é chamada de sideral: do latim <em>sidus</em>, estrela.</p>
+<!-- 3 · POR QUE MUDA (duas animações com a mesma roda) -->
+<section class="porque" id="porque"><div class="w">
+  <h2>Por que o seu signo pode ser outro</h2>
+  <p class="intro">Existem duas formas de medir o zodíaco. Há cerca de 1.700 anos, elas davam o mesmo resultado. Hoje, estão 24 graus separadas.</p>
+  <div class="rodas">
+    <figure>
+      <h3>Horóscopo comum: a medida se desloca</h3>
+      <svg id="roda-t" viewBox="0 -14 360 374" role="img" aria-label="Animação: do ano 285 a 2026, os signos do horóscopo comum se deslocam 24 graus em relação às estrelas"></svg>
+      <p class="legenda" id="leg-t"></p>
+      <button class="toca" type="button" id="toca-t">Pausar</button>
+      <figcaption>A astrologia tropical conta os signos a partir do equinócio de março. Como o eixo da Terra gira devagar, esse ponto anda cerca de 1 grau a cada 72 anos em relação às estrelas.</figcaption>
+    </figure>
+    <figure>
+      <h3>Astrologia védica: as estrelas são a régua</h3>
+      <svg id="roda-s" viewBox="0 -14 360 374" role="img" aria-label="Animação: durante um ano, o Sol percorre as doze constelações do zodíaco, que ficam fixas"></svg>
+      <p class="legenda" id="leg-s"></p>
+      <button class="toca" type="button" id="toca-s">Pausar</button>
+      <figcaption>A astrologia sideral mede pelas estrelas, que ficam no mesmo lugar. O céu é dividido em 12 partes iguais, e o seu signo é a parte em que o astro estava quando você nasceu.</figcaption>
+    </figure>
   </div>
-  <figure>
-    <svg viewBox="0 0 360 214" role="img" aria-label="O mesmo Sol de 5 de agosto cai em Leão no horóscopo comum e em Câncer no zodíaco das estrelas">
-      <g font-family="Jost,sans-serif" font-size="15" text-anchor="middle">
-        <text x="0" y="16" fill="#C8C1B1" text-anchor="start">Horóscopo comum</text>
-        <rect x="1" y="26" width="358" height="50" fill="none" stroke="#C8C1B1" stroke-opacity=".5"/>
-        <rect x="120" y="26" width="120" height="50" fill="#C8C1B1" fill-opacity=".14"/>
-        <path d="M120 26v50M240 26v50" stroke="#C8C1B1" stroke-opacity=".5"/>
-        <text x="60" y="56" fill="#C8C1B1">Câncer</text><text x="203" y="56" fill="#EDE6D6">Leão</text><text x="300" y="56" fill="#C8C1B1">Virgem</text>
-        <rect x="1" y="118" width="358" height="50" fill="none" stroke="#C9A45C"/>
-        <rect x="97" y="118" width="120" height="50" fill="#C9A45C" fill-opacity=".25"/>
-        <path d="M97 118v50M217 118v50M337 118v50" stroke="#C9A45C"/>
-        <text x="48" y="148" fill="#C8C1B1">Gêmeos</text><text x="133" y="148" fill="#EDE6D6">Câncer</text><text x="277" y="148" fill="#C8C1B1">Leão</text>
-        <text x="0" y="190" fill="#C9A45C" text-anchor="start">Zodíaco das estrelas</text>
-        <path d="M172 26v142" stroke="#C9A45C" stroke-dasharray="3 4"/><circle cx="172" cy="97" r="11" fill="#C9A45C"/>
-        <text x="192" y="102" fill="#EDE6D6" text-anchor="start">Sol em 5 de agosto</text>
-      </g>
-    </svg>
-    <figcaption>O mesmo Sol, no mesmo dia: Leão no horóscopo comum, Câncer no zodíaco das estrelas.</figcaption>
-  </figure>
 </div></section>
 
 <!-- 4 · OFERTA -->
@@ -444,6 +442,91 @@ $('compartilhar').addEventListener('click',async()=>{
   if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);$('comp-status').textContent='Texto copiado. É só colar onde quiser.'}catch(e){$('comp-status').textContent=text+' '+url}
 });
+
+// ── ANIMAÇÕES DO ZODÍACO
+// Constelações: [longitude sideral, latitude, magnitude] das estrelas reais. Dados: d3-celestial (Olaf Frohn, BSD-3-Clause)
+const CEU=[[[[24.4,10.4,3.6],[13.8,10.0,2.0],[10.1,8.5,2.6],[9.3,7.2,3.9]]],[[[60.9,-2.2,3.0],[45.9,-5.5,0.9],[44.1,-5.8,3.4],[42.0,-5.7,3.6],[43.0,-4.0,3.8],[44.6,-2.6,3.5],[58.7,5.4,1.6]],[[42.0,-5.7,3.6],[36.8,-8.0,3.4],[28.1,-8.8,3.7],[36.1,-14.5,3.9]],[[28.1,-8.8,3.7],[27.3,-9.3,3.6],[28.1,-18.4,4.3]]],[[[69.6,-0.9,3.3],[71.4,-0.8,2.9],[76.1,2.1,3.1],[81.6,7.8,4.4],[86.4,10.1,1.6],[89.4,6.7,1.2],[87.5,5.2,4.1],[84.7,-0.2,3.5],[81.1,-2.0,4.0],[75.3,-6.7,1.9],[77.4,-10.1,3.4]],[[84.7,-0.2,3.5],[84.9,-5.6,3.6]]],[[[109.8,-5.1,4.3],[104.9,0.1,3.9],[103.7,3.2,4.7],[102.5,10.4,4.0]],[[104.9,0.1,3.9],[100.4,-10.3,3.5]]],[[[126.0,0.5,1.4],[124.1,4.9,3.5],[125.8,8.8,2.0],[137.5,14.3,2.6],[147.8,12.3,2.1],[139.6,9.7,3.3],[126.0,0.5,1.4]],[[125.8,8.8,2.0],[123.7,11.9,3.4],[117.6,12.3,3.9],[116.9,9.7,3.0]]],[[[150.3,4.6,4.0],[153.3,0.7,3.6],[161.0,1.4,3.9],[166.3,2.8,2.7],[174.4,1.7,4.4],[180.0,-2.1,1.0],[189.9,7.2,4.1],[196.3,9.7,3.9]],[[166.1,16.2,2.9],[167.6,8.6,3.4],[166.3,2.8,2.7]],[[174.4,1.7,4.4],[178.3,8.6,3.4],[183.9,13.1,4.2],[194.7,17.1,3.7]]],[[[206.8,-7.6,3.2],[201.2,0.3,2.8],[205.5,8.5,2.6],[211.3,4.4,3.9],[214.8,-8.5,3.6],[215.5,-10.0,3.7]],[[201.2,0.3,2.8],[211.3,4.4,3.9]]],[[[219.1,-5.5,2.9],[218.7,-2.0,2.3],[219.3,1.0,2.6]],[[218.7,-2.0,2.3],[223.9,-4.0,2.9],[225.9,-4.6,1.1],[227.6,-6.1,2.8],[231.5,-11.7,2.3],[232.3,-15.4,3],[233.4,-19.6,3.6],[236.9,-20.2,3.3],[241.7,-19.6,1.9],[243.7,-16.7,3.0],[242.6,-15.6,2.4],[240.7,-13.8,1.6]]],[[[249.8,-13.4,3.1],[251.2,-11.1,1.8],[250.7,-6.5,2.7],[252.5,-2.1,2.8],[249.4,2.3,3.8]],[[261.9,-22.1,4.0],[262.8,-18.4,4.0],[259.8,-7.2,2.6],[256.3,-4.0,3.2],[252.5,-2.1,2.8]],[[268.7,-20.7,4.1],[271.0,-14.4,4.4],[272.0,-5.4,4.7],[268.0,-3.3,4.6],[265.5,-2.5,5.0],[263.2,-2.9,4.9],[258.5,-3.4,2.0],[256.3,-4.0,3.2],[250.7,-6.5,2.7],[247.4,-7.0,3.0],[251.2,-11.1,1.8],[259.8,-7.2,2.6],[261.0,-5.1,3.3],[258.5,-3.4,2.0],[261.1,0.9,3.8],[262.4,1.4,2.9],[264.5,3.3,4.9],[265.6,4.2,3.9],[265.9,6.1,4.5]],[[261.1,0.9,3.8],[259.6,1.7,3.5],[258.6,0.1,4.9],[258.5,-3.4,2.0]]],[[[279.9,7.0,4.3],[280.2,4.6,3.0],[281.3,1.2,4.8],[283.3,-7.0,4.1],[284.1,-9.0,4.1],[293.1,-7.0,3.8],[299.7,-2.6,2.9],[297.9,-2.6,3.7],[293.8,-1.4,4.3],[290.0,-0.6,4.1],[279.9,7.0,4.3]]],[[[287.9,8.1,3.8],[289.2,8.2,4.7],[299.5,8.6,2.9],[309.5,10.7,3.0],[312.9,8.2,3.9],[315.1,8.8,3.6],[316.6,8.1,4.0],[317.7,-0.4,3.7],[322.9,-4.3,4.4],[316.2,-14.5,3.7]],[[299.5,8.6,2.9],[304.9,-2.1,4.3]],[[309.5,10.7,3.0],[309.4,2.7,4.2]],[[315.1,8.8,3.6],[314.7,10.5,4.8]],[[319.6,-14.8,4.0],[322.9,-4.3,4.4],[324.8,-14.5,4.8]]],[[[2.6,15.5,4.7],[4.5,20.7,4.5],[4.9,17.5,4.7],[2.6,15.5,4.7],[0.7,12.4,4.7],[3.0,5.4,3.6],[3.9,-1.6,4.3],[5.5,-9.1,3.8],[3.7,-7.9,4.6],[1.7,-4.7,4.5],[359.3,-3.1,4.8],[356.0,-0.2,5.2],[353.7,1.1,4.3],[350.3,2.2,4.4],[338.7,6.4,4.0],[333.8,7.2,4.1],[331.3,9.0,4.3],[329.2,8.9,5.0],[327.6,7.3,3.7],[329.1,4.4,5.0],[332.7,3.4,4.5],[334.4,4.6,5.0],[333.8,7.2,4.1]],[[327.6,7.3,3.7],[324.7,9.1,4.5]]]];
+{
+const NS='http://www.w3.org/2000/svg',GIRO=-19; // 109° sideral no topo da roda
+const no=(pai,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;pai.append(e);return e};
+// Longitude cresce no sentido anti-horário, como nos mapas do céu
+const pt=(lon,r)=>{const a=(lon+GIRO)*Math.PI/180;return[180+r*Math.cos(a),180-r*Math.sin(a)]},f1=n=>n.toFixed(1);
+const setor=(l0,l1,r0,r1)=>{const[a,b]=pt(l0,r1),[c,d]=pt(l1,r1),[e,f]=pt(l1,r0),[g,h]=pt(l0,r0);return`M${f1(a)} ${f1(b)}A${r1} ${r1} 0 0 0 ${f1(c)} ${f1(d)}L${f1(e)} ${f1(f)}A${r0} ${r0} 0 0 1 ${f1(g)} ${f1(h)}Z`};
+const CLARO='#EDE6D6',TEXTO='#C8C1B1',OURO='#C9A45C',FONTE='Jost,system-ui,sans-serif';
+function anel(pai,r0,r1,cor,tam){
+  const fatias=[];
+  SIGNOS.forEach((n,i)=>{
+    fatias.push(no(pai,'path',{d:setor(i*30,i*30+30,r0,r1),fill:cor,'fill-opacity':i%2?.05:.12,stroke:cor,'stroke-opacity':.6}));
+    const m=i*30+15,[x,y]=pt(m,(r0+r1)/2);
+    no(pai,'text',{x:f1(x),y:f1(y),fill:cor===OURO?CLARO:TEXTO,'font-size':tam,'font-family':FONTE,'text-anchor':'middle','dominant-baseline':'central',transform:`rotate(${90-(m+GIRO)} ${f1(x)} ${f1(y)})`},n)
+  });return fatias
+}
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Toca só quando a roda está na tela; o botão pausa e continua
+function tocar(svg,bt,duracao,quadro,parado){
+  let t=0,antes=0,querem=!calmo,visivel=false,id=0;
+  const passo=agora=>{t=(t+Math.min(agora-antes,100))%duracao;antes=agora;quadro(t);id=requestAnimationFrame(passo)};
+  const ajustar=()=>{cancelAnimationFrame(id);id=0;if(querem&&visivel){antes=performance.now();id=requestAnimationFrame(passo)}bt.textContent=querem?'Pausar':'Ver a animação'};
+  bt.addEventListener('click',()=>{querem=!querem;ajustar()});
+  new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;ajustar()},{threshold:.35}).observe(svg);
+  quadro(calmo?parado:0);ajustar()
+}
+const legenda=(el,...p)=>el.replaceChildren(...p.map(x=>{if(typeof x==='string')return x;const b=document.createElement('b');b.textContent=x[0];return b}));
+
+// 1 · Tropical: o anel de dentro escorrega de 285 a 2026
+{
+  const g=$('roda-t'),FIM=24.23,PONTO=109;
+  const fora=anel(g,134,172,OURO,12);fora[3].setAttribute('fill-opacity',.34);
+  const cunha=no(g,'path',{fill:OURO,'fill-opacity':.5});
+  const dentro=no(g,'g',{});const fat=anel(dentro,96,130,'#C8C1B1',11);
+  // Marcador do mesmo ponto do céu: por fora e por dentro, sem cobrir os nomes
+  for(const[r0,r1]of[[172,184],[84,96]]){const[a,b]=pt(PONTO,r0),[c,d]=pt(PONTO,r1);no(g,'path',{d:`M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}`,stroke:CLARO,'stroke-width':2})}
+  {const[a,b]=pt(PONTO,186);no(g,'circle',{cx:f1(a),cy:f1(b),r:6,fill:CLARO})}
+  const T={'text-anchor':'middle',x:180,'font-family':FONTE};
+  no(g,'text',{...T,y:150,fill:TEXTO,'font-size':15},'Ano');
+  const ano=no(g,'text',{...T,y:188,fill:CLARO,'font-size':40,'font-family':'Cinzel,Georgia,serif'});
+  const dif=no(g,'text',{...T,y:216,fill:OURO,'font-size':17});
+  let ult=-1;
+  tocar(g,$('toca-t'),14000,t=>{
+    const u=Math.min(1,Math.max(0,(t-1200)/8800)),d=FIM*u,s=sig(PONTO+d);
+    dentro.setAttribute('transform',`rotate(${d.toFixed(3)} 180 180)`);
+    ano.textContent=Math.round(285+1741*u);dif.textContent=d<.05?'sem diferença':`${Math.floor(d)} ${Math.floor(d)===1?'grau':'graus'} de diferença`;
+    cunha.setAttribute('d',d<.3?'':setor(PONTO-d,PONTO,130,134));
+    if(s!==ult){ult=s;fat.forEach((f,i)=>f.setAttribute('fill-opacity',i===s?.34:i%2?.05:.12));legenda($('leg-t'),'O mesmo ponto do céu: ',['Câncer'],' pelas estrelas, ',[SIGNOS[s]],' no horóscopo comum.')}
+  },13000)
+}
+// 2 · Sideral: constelações fixas, o Sol percorre o ano e para em 5 de agosto
+{
+  const g=$('roda-s'),R=120,raio=lat=>R-lat*1.75,fat=[],desenho=[];
+  SIGNOS.forEach((n,i)=>{
+    fat.push(no(g,'path',{d:setor(i*30,i*30+30,74,172),fill:OURO,'fill-opacity':0,stroke:OURO,'stroke-opacity':.28}));
+  });
+  no(g,'circle',{cx:180,cy:180,r:R,fill:'none',stroke:OURO,'stroke-opacity':.35,'stroke-dasharray':'2 5'});
+  CEU.forEach(linhas=>{
+    const c=no(g,'g',{opacity:.55}),vistas=new Set();
+    linhas.forEach(l=>{no(c,'path',{d:'M'+l.map(p=>pt(p[0],raio(p[1])).map(f1).join(' ')).join('L'),fill:'none',stroke:CLARO,'stroke-opacity':.6,'stroke-width':1})});
+    linhas.flat().forEach(p=>{const k=p.join();if(vistas.has(k))return;vistas.add(k);const[x,y]=pt(p[0],raio(p[1]));no(c,'circle',{cx:f1(x),cy:f1(y),r:Math.max(1.1,3.4-p[2]*.5).toFixed(2),fill:'#fff'})});
+    desenho.push(c)
+  });
+  const halo=no(g,'circle',{r:15,fill:OURO,'fill-opacity':.25}),sol=no(g,'circle',{r:8,fill:'#F2CF85'});
+  const T={'text-anchor':'middle',x:180,'font-family':FONTE};
+  no(g,'text',{...T,y:152,fill:TEXTO,'font-size':15},'Sol em');
+  const nome=no(g,'text',{...T,y:184,fill:CLARO,'font-size':21,'font-family':'Cinzel,Georgia,serif'}),data=no(g,'text',{...T,y:210,fill:OURO,'font-size':16});
+  const DIA=864e5,INI=Date.UTC(2026,0,1,15),PARA=216,V=36; // 36 ms por dia; para no dia 5 de agosto
+  const fmtD=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'});
+  let ult='';
+  tocar(g,$('toca-s'),365*V+4000,t=>{
+    const h=PARA*V,parou=t>=h&&t<h+4000,n=parou?PARA:(t<h?t:t-4000)/V,ms=INI+n*DIA,j=ms/DIA+2440587.5;
+    const lon=sid(sunTrop(j),j),s=sig(lon),[x,y]=pt(lon,R);
+    for(const c of[halo,sol]){c.setAttribute('cx',f1(x));c.setAttribute('cy',f1(y))}
+    data.textContent=fmtD.format(ms);nome.textContent=SIGNOS[s];
+    const k=s+'|'+parou;
+    if(k!==ult){ult=k;fat.forEach((f,i)=>f.setAttribute('fill-opacity',i===s?.2:0));desenho.forEach((d,i)=>d.setAttribute('opacity',i===s?1:.55));
+      if(parou)legenda($('leg-s'),'Quem nasce em 5 de agosto tem o Sol em ',['Câncer'],'. No horóscopo comum, seria Leão.');
+      else legenda($('leg-s'),'As estrelas ficam. O Sol passa por elas ao longo do ano.')}
+  },PARA*V+100)
+}
+}
 </script>
 </body>
 </html>

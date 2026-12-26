@@ -22,3 +22,7 @@
 ## Promoção de lançamento
 
 Prazo, preços e vagas ficam em `PROMO`, no script do fim do `index.html`. Depois do prazo, a página passa sozinha ao preço normal. Use só dados reais: vagas que existem e um prazo que será cumprido.
+
+## Animações
+
+As duas rodas do zodíaco são desenhadas em SVG no próprio `index.html`. Estrelas e linhas das constelações: d3-celestial, de Olaf Frohn (licença BSD-3-Clause).
