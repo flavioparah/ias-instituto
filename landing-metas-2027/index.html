@@ -20,10 +20,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23141A28'/%3E%3Cg fill='none' stroke='%23C9A45C' stroke-width='18'%3E%3Cpath d='M44 44H356V356H44ZL356 356M356 44L44 356M200 44L356 200L200 356L44 200Z'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Fontes hospedadas aqui: nenhum dado do visitante vai para o Google Fonts */
+@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(cinzel-latin-500.woff2) format('woff2')}
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(cinzel-latin-600.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(jost-latin-400.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(jost-latin-500.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:600;font-display:swap;src:url(jost-latin-600.woff2) format('woff2')}
 :root{color-scheme:dark;--ceu:#141A28;--fundo:#0F1420;--card:#1A2133;--ouro:#C9A45C;--claro:#EDE6D6;--texto:#C8C1B1;--linha:rgba(201,164,92,.25)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth}
@@ -113,15 +116,22 @@ figcaption{font-size:15px;margin-top:12px}
 .agenda b{display:block;color:var(--ouro);font-weight:500;font-size:19px}
 .oferta .btn{margin:22px 0 14px}
 
-.bio{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center}
-.bio img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--linha)}
+.bios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:28px}
+@media(max-width:720px){.bios{grid-template-columns:minmax(0,1fr)}}
+.bio img{width:100%;max-width:300px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--linha);margin-bottom:20px}
 .bio p{margin-top:12px}
-@media(max-width:600px){.bio{grid-template-columns:minmax(0,1fr);gap:24px}.bio img{max-width:220px}}
+.bio .cargo{margin-top:4px;color:var(--ouro)}
 
 .faq{max-width:760px}
 details{border-bottom:1px solid var(--linha)}
 summary{padding:18px 0;cursor:pointer;color:var(--claro);font-size:19px;font-weight:500}
 details p{padding:0 0 20px}
+.priv{max-width:760px}
+.priv h3{margin:28px 0 8px}
+.priv ul{padding-left:20px}
+.priv li{margin-top:10px}
+.priv b{font-weight:500;color:var(--claro)}
+.priv .nota{margin-top:20px}
 footer{border-top:1px solid var(--linha);padding:32px 0;font-size:15px}
 footer p+p{margin-top:8px}
 </style>
@@ -232,12 +242,13 @@ footer p+p{margin-top:8px}
 <!-- 4 · OFERTA -->
 <section id="oferta" class="fundo"><div class="w"><div class="oferta">
   <h2>Seu mapa completo, com o que você precisa saber para 2027</h2>
-  <p>Uma conversa ao vivo com o astrólogo Luis Nascimento, a partir do seu mapa.</p>
+  <p>Luis Nascimento e Krsna Kathamrta Dasa estudam o seu mapa e gravam a leitura comentada, só para você.</p>
   <ul>
     <li><b>Todos os planetas do seu mapa</b>Seu jeito de amar, trabalhar e decidir, com pontos fortes e desafios.</li>
     <li><b>O seu 2027</b>O período que você está vivendo, os meses mais favoráveis e os que pedem calma.</li>
-    <li><b>60 a 75 minutos por vídeo</b>Com espaço para as suas perguntas.</li>
-    <li><b>Gravação completa</b>Enviada em até 24 horas, para ouvir de novo quando quiser.</li>
+    <li><b>Dois astrólogos no mesmo mapa</b>Luis e Krsna Kathamrta comentam juntos o que encontraram.</li>
+    <li><b>Mapa gravado</b>Você recebe a gravação pelo WhatsApp e revê quando quiser, no seu tempo.</li>
+    <li><b>Entrega particular</b>A gravação é enviada só a você e não é publicada.</li>
   </ul>
   <div class="promo">
     <p>O preço de lançamento termina em</p>
@@ -246,20 +257,29 @@ footer p+p{margin-top:8px}
   <p id="p-rotulo">Preço de lançamento</p>
   <div class="preco" id="p-valor">R$ 247</div>
   <p>à vista, ou em 3 vezes sem juros no cartão</p>
-  <p class="promo" id="p-depois">Depois de <span data-ate>10 de janeiro</span>, o valor passa a R$ 397.</p>
-  <div class="agenda"><b id="v-titulo">Agenda limitada dos astrólogos</b>Cada mapa é preparado individualmente e cada conversa é ao vivo, de 60 a 75 minutos. Por isso, só atendemos um número limitado de pessoas por semana, por ordem de confirmação.</div>
+  <p class="promo" id="p-depois">Depois de <span data-ate>10 de janeiro</span>, o valor passa a R$&nbsp;397.</p>
+  <div class="agenda"><b id="v-titulo">Agenda limitada dos astrólogos</b>Cada mapa é estudado e gravado individualmente pelos dois astrólogos. Por isso, só atendemos um número limitado de pessoas por semana, por ordem de confirmação.</div>
   <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
   <p class="nota">Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
+  <p class="nota" style="margin-top:8px">Seus dados são usados só para preparar o seu mapa. <a href="#privacidade">Veja como cuidamos deles</a>.</p>
 </div></div></section>
 
-<!-- 5 · ASTRÓLOGO -->
-<section><div class="w bio">
-  <img src="luis.jpg" alt="Luis Nascimento" loading="lazy">
-  <div>
-    <h2 style="margin-bottom:4px">Luis Nascimento</h2>
-    <p style="margin:0;color:var(--ouro)">Diretor técnico e astrólogo do I.A.S.</p>
-    <p>Estuda ciências védicas há uma década e é astrólogo profissional há 6 anos, com centenas de clientes atendidos.</p>
-    <p>É praticante no caminho espiritual da Brahma-Madhva-Gaudiya Sampradaya, formado em Ciências Econômicas pela USP e Fiscal de Receitas Estaduais concursado há 12 anos.</p>
+<!-- 5 · ASTRÓLOGOS (bios iguais às do site oficial) -->
+<section><div class="w">
+  <h2>Quem vai ler o seu mapa</h2>
+  <div class="bios">
+    <div class="bio"><img src="luis.jpg" alt="Luis Nascimento" loading="lazy"><div>
+      <h3>Luis Nascimento</h3>
+      <p class="cargo">Diretor técnico e astrólogo</p>
+      <p>Estuda ciências védicas há uma década e é astrólogo profissional há 6 anos, com centenas de clientes atendidos.</p>
+      <p>É praticante no caminho espiritual da Brahma-Madhva-Gaudiya Sampradaya, formado em Ciências Econômicas pela USP e Fiscal de Receitas Estaduais concursado há 12 anos.</p>
+    </div></div>
+    <div class="bio"><img src="katha.jpg" alt="Krsna Kathamrta Dasa" loading="lazy"><div>
+      <h3>Krsna Kathamrta Dasa</h3>
+      <p class="cargo">Diretor de ensino e tradição</p>
+      <p>Cléber Santos é astrólogo védico, terapeuta ayurvédico e professor de hatha-yoga, com mais de 27 anos no caminho do yoga e nas práticas vaishnavas.</p>
+      <p>É iniciado sacerdote (brahmana) na Brahma-Madhva-Gaudiya Sampradaya e formado em teologia e filosofia védica pelo Instituto Jaladuta. Foi monge Hare Krsna.</p>
+    </div></div>
   </div>
 </div></section>
 
@@ -269,14 +289,34 @@ footer p+p{margin-top:8px}
   <details><summary>O cálculo é preciso?</summary><p>Sim. Comparamos esta calculadora com a Swiss Ephemeris, referência em programas de astrologia, em 5.000 nascimentos: o ascendente deu o mesmo signo em todos, e o Sol e a Lua em 99,9% deles. A posição dos astros é astronomia. O significado de cada posição vem da tradição védica.</p></details>
   <details><summary>Então o meu signo estava errado?</summary><p>São dois sistemas de medida. O horóscopo comum mede pelas estações do ano; o védico mede pelas estrelas. Leia os dois resultados e veja em qual você se reconhece.</p></details>
   <details><summary>Não sei a hora em que nasci. E agora?</summary><p>Você ainda descobre o Sol e a Lua. O ascendente muda de signo a cada duas horas, em média, por isso precisa da hora. Ela costuma estar na certidão de nascimento ou no registro da maternidade.</p></details>
-  <details class="promo"><summary>Até quando vale o preço de lançamento?</summary><p>Até <span data-ate>10 de janeiro</span>, às 23h59 (horário de Brasília), ou até a agenda de lançamento ser preenchida. Vale a data em que você confirma a vaga, mesmo que a conversa seja depois.</p></details>
-  <details><summary>O que acontece depois que eu chamo no WhatsApp?</summary><p>Você recebe o link de pagamento (cartão, Pix ou boleto), envia data, hora e cidade de nascimento e, em até 48 horas úteis, escolhe o horário da conversa.</p></details>
-  <details><summary>Vocês guardam os meus dados?</summary><p>Esta página não guarda sua data, hora ou cidade. Só se você nasceu fora do Brasil o nome da cidade é enviado ao OpenStreetMap, para localizá-la no mapa.</p></details>
+  <details class="promo"><summary>Até quando vale o preço de lançamento?</summary><p>Até <span data-ate>10 de janeiro</span>, às 23h59 (horário de Brasília), ou até a agenda de lançamento ser preenchida. Vale a data em que você confirma a vaga, mesmo que a gravação seja entregue depois.</p></details>
+  <details><summary>O que acontece depois que eu chamo no WhatsApp?</summary><p>Você confirma o prazo de entrega, recebe o link de pagamento (cartão, Pix ou boleto) e envia data, hora e cidade de nascimento. Os astrólogos estudam o seu mapa, gravam a leitura e enviam a gravação para você.</p></details>
+  <details><summary>Vocês guardam os meus dados?</summary><p>A calculadora não guarda sua data, hora ou cidade. Se você contratar o mapa, usamos seus dados só para prepará-lo, como explicamos em <a href="#privacidade">Privacidade</a>.</p></details>
+</div></div></section>
+
+<!-- 7 · PRIVACIDADE (LGPD, Lei 13.709/2018) -->
+<section id="privacidade"><div class="w"><div class="priv">
+  <h2>Privacidade e proteção de dados</h2>
+  <p>O I.A.S., Instituto de Astrologia Sideral, é responsável pelos dados tratados aqui e segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+  <h3>Na calculadora grátis</h3>
+  <p>O cálculo acontece no seu aparelho. Não recebemos nem guardamos sua data, hora e cidade. Se você buscar uma cidade fora do Brasil, só o texto dessa busca vai para o OpenStreetMap. Esta página não usa cookies nem ferramentas de rastreamento. Como em qualquer site, o servidor pode registrar dados técnicos de acesso, como o endereço IP, por segurança.</p>
+  <h3>Se você contratar o mapa</h3>
+  <ul>
+    <li><b>O que pedimos:</b> nome, contato, data, hora e cidade de nascimento.</li>
+    <li><b>Para quê:</b> preparar, gravar e entregar o seu mapa e atender você. Sem esses dados, não é possível fazer o mapa.</li>
+    <li><b>Quem acessa:</b> os astrólogos e a equipe do I.A.S. que cuida do atendimento. O contato e a entrega passam pelo WhatsApp, e o pagamento, pela empresa que o processa.</li>
+    <li><b>A sua gravação:</b> é enviada só a você. Não publicamos nem usamos em divulgação sem a sua autorização por escrito.</li>
+    <li><b>Por quanto tempo:</b> apagamos seus dados de nascimento e a gravação até 90 dias depois da entrega, ou antes, se você pedir. Só mantemos o que a lei exige, como registros de pagamento.</li>
+    <li><b>Dados de outra pessoa:</b> envie só com o consentimento dela. Para menores de 18 anos, a contratação é feita pela mãe, pelo pai ou pelo responsável legal.</li>
+  </ul>
+  <h3>Seus direitos</h3>
+  <p>Você pode, a qualquer momento e sem custo, pedir para saber quais dados temos, corrigir, receber uma cópia, apagar ou retirar uma autorização. Escreva para o <a href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+falar+sobre+os+meus+dados+pessoais." target="_blank" rel="noopener">WhatsApp do Instituto, +55 91 98092-7330</a>. Se precisar, você também pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+  <p class="nota">Atualizado em 26 de dezembro de 2026.</p>
 </div></div></section>
 </main>
 
 <footer><div class="w">
-  <p>I·A·S, Instituto de Astrologia Sideral · <a href="https://institutoias.com">institutoias.com</a></p>
+  <p>I·A·S, Instituto de Astrologia Sideral · <a href="https://institutoias.com">institutoias.com</a> · <a href="#privacidade">Privacidade</a></p>
   <p>A astrologia é um caminho de autoconhecimento e orientação. Não garante resultados nem substitui acompanhamento médico, jurídico ou financeiro.</p>
   <p>Busca de cidades fora do Brasil: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>.</p>
 </div></footer>
