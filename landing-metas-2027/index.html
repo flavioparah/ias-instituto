@@ -48,6 +48,7 @@ h3{font-size:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .faixa{display:block;background:var(--ouro);color:#141A28;text-align:center;text-decoration:none;font-size:16px;line-height:1.35;padding:10px 16px}
+.faixa strong{display:block;font:600 21px/1.2 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
 .faixa b{font-weight:600;white-space:nowrap}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px;line-height:1.25}
@@ -114,6 +115,7 @@ figcaption{max-width:440px}
 .oferta li{padding:14px 0;border-bottom:1px solid var(--linha)}
 .oferta li b{display:block;font-weight:500;color:var(--claro);font-size:19px}
 .preco{font:600 52px/1.1 Cinzel,serif;color:var(--ouro);margin:4px 0}
+.garrafal{font-size:clamp(34px,10.2vw,68px);font-weight:600;line-height:1.02;text-transform:uppercase;color:var(--ouro);margin:44px 0 16px}
 .relogio{display:flex;justify-content:center;gap:10px;margin:8px 0 22px}
 .relogio div{background:var(--card);border:1px solid var(--linha);width:84px;padding:10px 0;font-size:15px;line-height:1.3}
 .relogio b{display:block;font:600 28px/1.15 Cinzel,serif;color:var(--claro);font-variant-numeric:tabular-nums}
@@ -143,7 +145,7 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
-<a class="faixa promo" href="#oferta">Preço de lançamento: mapa completo por <b>R$ 247</b> até <span data-ate>10 de janeiro</span></a>
+<a class="faixa promo" href="#oferta"><strong>Por tempo limitado</strong> Mapa completo por <b>R$ 247</b> até <span data-ate>10 de janeiro</span></a>
 <header><div class="w">
   <a href="#topo" class="logo" aria-label="I.A.S., início">
     <svg class="logo-mark" viewBox="0 0 400 400" aria-label="Emblema I.A.S.">
@@ -249,6 +251,7 @@ footer p+p{margin-top:8px}
     <li><b>Entrega particular</b>A gravação é enviada só a você e não é publicada.</li>
   </ul>
   <div class="promo">
+    <h3 class="garrafal">Por tempo limitado</h3>
     <p>O preço de lançamento termina em</p>
     <div class="relogio" id="relogio" role="timer" aria-label="Tempo até o fim do preço de lançamento"></div>
   </div>
