@@ -116,9 +116,6 @@ figcaption{max-width:440px}
 .oferta li b{display:block;font-weight:500;color:var(--claro);font-size:19px}
 .preco{font:600 52px/1.1 Cinzel,serif;color:var(--ouro);margin:4px 0}
 .garrafal{font-size:clamp(34px,10.2vw,68px);font-weight:600;line-height:1.02;text-transform:uppercase;color:var(--ouro);margin:44px 0 16px}
-.relogio{display:flex;justify-content:center;gap:10px;margin:8px 0 22px}
-.relogio div{background:var(--card);border:1px solid var(--linha);width:84px;padding:10px 0;font-size:15px;line-height:1.3}
-.relogio b{display:block;font:600 28px/1.15 Cinzel,serif;color:var(--claro);font-variant-numeric:tabular-nums}
 .agenda{border:1px solid var(--ouro);padding:18px 20px;margin-top:26px;text-align:left}
 .agenda b{display:block;color:var(--ouro);font-weight:500;font-size:19px}
 .oferta .btn{margin:22px 0 14px}
@@ -252,8 +249,6 @@ footer p+p{margin-top:8px}
   </ul>
   <div class="promo">
     <h3 class="garrafal">Por tempo limitado</h3>
-    <p>O preço de lançamento termina em</p>
-    <div class="relogio" id="relogio" role="timer" aria-label="Tempo até o fim do preço de lançamento"></div>
   </div>
   <p id="p-rotulo">Preço de lançamento</p>
   <div class="preco" id="p-valor">R$ 247</div>
@@ -367,14 +362,12 @@ const PROMO={fim:'2027-01-10T23:59:59-03:00',preco:'R$ 247',precoNormal:'R$ 397'
 const fimPromo=Date.parse(PROMO.fim);
 document.querySelectorAll('[data-ate]').forEach(e=>e.textContent=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(fimPromo));
 if(PROMO.vagas>0)$('v-titulo').textContent=PROMO.vagas===1?'Resta 1 vaga na agenda de lançamento':`Restam ${PROMO.vagas} vagas na agenda de lançamento`;
-function relogio(){
-  const f=fimPromo-Date.now();
-  if(f<=0){document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal;return}
-  const m=Math.floor(f/60000),v=[[Math.floor(m/1440),'dia'],[Math.floor(m/60)%24,'hora'],[m%60,'minuto']];
-  $('relogio').replaceChildren(...v.map(([n,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n;d.append(b,n===1?t:t+'s');return d}));
-  setTimeout(relogio,15000)
+// Fim do prazo: some o que é da promoção e entra o preço normal
+function conferirPrazo(){
+  if(Date.now()<fimPromo){setTimeout(conferirPrazo,30000);return}
+  document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal
 }
-relogio();
+conferirPrazo();
 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').forEach((m,i)=>$('mes').add(new Option(m,i+1)));
 
 // ── Cidades: as do Brasil vêm de cidades.js; as de fora, do OpenStreetMap, só quando a pessoa pede
