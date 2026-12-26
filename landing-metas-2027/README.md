@@ -18,3 +18,7 @@
 - Gancho: calculadora grátis de ascendente, Lua e Sol. A oferta (mapa completo com 2027) vem depois do resultado.
 - `index.html`: página e cálculo, tudo no aparelho da pessoa. `cidades.js`: municípios do Brasil, com coordenadas.
 - O nome da pasta continua o mesmo porque é o Base Directory configurado no Coolify.
+
+## Promoção de lançamento
+
+Prazo, preços e vagas ficam em `PROMO`, no script do fim do `index.html`. Depois do prazo, a página passa sozinha ao preço normal. Use só dados reais: vagas que existem e um prazo que será cumprido.

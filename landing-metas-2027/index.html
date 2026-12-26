@@ -44,6 +44,8 @@ h3{font-size:22px}
 :focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+.faixa{display:block;background:var(--ouro);color:#141A28;text-align:center;text-decoration:none;font-size:16px;line-height:1.35;padding:10px 16px}
+.faixa b{font-weight:600;white-space:nowrap}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px;line-height:1.25}
 .logo-mark{width:38px;height:38px;flex:none}
@@ -104,6 +106,11 @@ figcaption{font-size:15px;margin-top:12px}
 .oferta li{padding:14px 0;border-bottom:1px solid var(--linha)}
 .oferta li b{display:block;font-weight:500;color:var(--claro);font-size:19px}
 .preco{font:600 52px/1.1 Cinzel,serif;color:var(--ouro);margin:4px 0}
+.relogio{display:flex;justify-content:center;gap:10px;margin:8px 0 22px}
+.relogio div{background:var(--card);border:1px solid var(--linha);width:84px;padding:10px 0;font-size:15px;line-height:1.3}
+.relogio b{display:block;font:600 28px/1.15 Cinzel,serif;color:var(--claro);font-variant-numeric:tabular-nums}
+.agenda{border:1px solid var(--ouro);padding:18px 20px;margin-top:26px;text-align:left}
+.agenda b{display:block;color:var(--ouro);font-weight:500;font-size:19px}
 .oferta .btn{margin:22px 0 14px}
 
 .bio{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center}
@@ -121,6 +128,7 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
+<a class="faixa promo" href="#oferta">Preço de lançamento: mapa completo por <b>R$ 247</b> até <span data-ate>10 de janeiro</span></a>
 <header><div class="w">
   <a href="#topo" class="logo" aria-label="I.A.S., início">
     <svg class="logo-mark" viewBox="0 0 400 400" aria-label="Emblema I.A.S.">
@@ -231,10 +239,16 @@ footer p+p{margin-top:8px}
     <li><b>60 a 75 minutos por vídeo</b>Com espaço para as suas perguntas.</li>
     <li><b>Gravação completa</b>Enviada em até 24 horas, para ouvir de novo quando quiser.</li>
   </ul>
-  <p>Promoção de Ano Novo: de <s>R$ 397</s> por</p>
-  <div class="preco">R$ 247</div>
+  <div class="promo">
+    <p>O preço de lançamento termina em</p>
+    <div class="relogio" id="relogio" role="timer" aria-label="Tempo até o fim do preço de lançamento"></div>
+  </div>
+  <p id="p-rotulo">Preço de lançamento</p>
+  <div class="preco" id="p-valor">R$ 247</div>
   <p>à vista, ou em 3 vezes sem juros no cartão</p>
-  <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+o+meu+mapa+completo+com+2027.">Quero meu mapa completo pelo WhatsApp</a>
+  <p class="promo" id="p-depois">Depois de <span data-ate>10 de janeiro</span>, o valor passa a R$ 397.</p>
+  <div class="agenda"><b id="v-titulo">Agenda limitada dos astrólogos</b>Cada mapa é preparado individualmente e cada conversa é ao vivo, de 60 a 75 minutos. Por isso, só atendemos um número limitado de pessoas por semana, por ordem de confirmação.</div>
+  <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
   <p class="nota">Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
 </div></div></section>
 
@@ -255,6 +269,7 @@ footer p+p{margin-top:8px}
   <details><summary>O cálculo é preciso?</summary><p>Sim. Comparamos esta calculadora com a Swiss Ephemeris, referência em programas de astrologia, em 5.000 nascimentos: o ascendente deu o mesmo signo em todos, e o Sol e a Lua em 99,9% deles. A posição dos astros é astronomia. O significado de cada posição vem da tradição védica.</p></details>
   <details><summary>Então o meu signo estava errado?</summary><p>São dois sistemas de medida. O horóscopo comum mede pelas estações do ano; o védico mede pelas estrelas. Leia os dois resultados e veja em qual você se reconhece.</p></details>
   <details><summary>Não sei a hora em que nasci. E agora?</summary><p>Você ainda descobre o Sol e a Lua. O ascendente muda de signo a cada duas horas, em média, por isso precisa da hora. Ela costuma estar na certidão de nascimento ou no registro da maternidade.</p></details>
+  <details class="promo"><summary>Até quando vale o preço de lançamento?</summary><p>Até <span data-ate>10 de janeiro</span>, às 23h59 (horário de Brasília), ou até a agenda de lançamento ser preenchida. Vale a data em que você confirma a vaga, mesmo que a conversa seja depois.</p></details>
   <details><summary>O que acontece depois que eu chamo no WhatsApp?</summary><p>Você recebe o link de pagamento (cartão, Pix ou boleto), envia data, hora e cidade de nascimento e, em até 48 horas úteis, escolhe o horário da conversa.</p></details>
   <details><summary>Vocês guardam os meus dados?</summary><p>Esta página não guarda sua data, hora ou cidade. Só se você nasceu fora do Brasil o nome da cidade é enviado ao OpenStreetMap, para localizá-la no mapa.</p></details>
 </div></div></section>
@@ -304,6 +319,21 @@ function fusoLocal(tz,ano,mes,dia,h,m){
 }
 
 const $=id=>document.getElementById(id);
+
+// ── PROMOÇÃO DE LANÇAMENTO: edite só aqui. Use apenas dados reais.
+// fim: quando o preço sobe (a página muda sozinha). vagas: quantas restam de verdade; null = não mostra número.
+const PROMO={fim:'2027-01-10T23:59:59-03:00',preco:'R$ 247',precoNormal:'R$ 397',vagas:null};
+const fimPromo=Date.parse(PROMO.fim);
+document.querySelectorAll('[data-ate]').forEach(e=>e.textContent=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(fimPromo));
+if(PROMO.vagas>0)$('v-titulo').textContent=PROMO.vagas===1?'Resta 1 vaga na agenda de lançamento':`Restam ${PROMO.vagas} vagas na agenda de lançamento`;
+function relogio(){
+  const f=fimPromo-Date.now();
+  if(f<=0){document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal;return}
+  const m=Math.floor(f/60000),v=[[Math.floor(m/1440),'dia'],[Math.floor(m/60)%24,'hora'],[m%60,'minuto']];
+  $('relogio').replaceChildren(...v.map(([n,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n;d.append(b,n===1?t:t+'s');return d}));
+  setTimeout(relogio,15000)
+}
+relogio();
 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').forEach((m,i)=>$('mes').add(new Option(m,i+1)));
 
 // ── Cidades: as do Brasil vêm de cidades.js; as de fora, do OpenStreetMap, só quando a pessoa pede
@@ -366,7 +396,7 @@ $('calc').addEventListener('submit',ev=>{
   else{const g=P[0].s%30;if(g<1.5||g>28.5)av.push('Seu ascendente está bem na divisa entre dois signos: poucos minutos de diferença na hora de nascimento podem mudá-lo.')}
   $('r-aviso').textContent=av.join(' ');$('r-aviso').hidden=!av.length;
   resumo=P.map(p=>`${p.k} em ${SIGNOS[p.i]}`).join(', ');
-  $('cta').href='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero o meu mapa completo com 2027.`);
+  $('cta').href='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero garantir uma vaga para o mapa completo com 2027.`);
   $('comp-status').textContent='';$('resultado').hidden=false;$('resultado').scrollIntoView();$('resultado').focus({preventScroll:true})
 });
 $('compartilhar').addEventListener('click',async()=>{
