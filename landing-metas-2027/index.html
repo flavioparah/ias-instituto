@@ -229,7 +229,7 @@ footer p+p{margin-top:8px}
     </figure>
     <figure>
       <h3>Astrologia védica: as estrelas são a régua</h3>
-      <svg id="roda-s" viewBox="0 -14 360 374" role="img" aria-label="Animação: as doze constelações ficam fixas; enquanto o Sol dá uma volta nelas em um ano, a Lua dá mais de 13"></svg>
+      <svg id="roda-s" viewBox="0 -14 360 374" role="img" aria-label="Animação: as doze constelações ficam fixas; a Lua dá a volta nelas em cerca de 27 dias e, em seguida, o Sol dá a dele em um ano"></svg>
       <p class="legenda" id="leg-s"></p>
       <button class="toca" type="button" id="toca-s">Pausar</button>
       <figcaption>A astrologia sideral mede pelas estrelas, que ficam no mesmo lugar. O céu é dividido em 12 partes iguais, e cada signo seu é a parte em que o astro estava quando você nasceu. A Lua troca de signo a cada dois dias, mais ou menos: por isso o dia e a hora importam.</figcaption>
@@ -495,7 +495,7 @@ const legenda=(el,...p)=>el.replaceChildren(...p.map(x=>{if(typeof x==='string')
     if(s!==ult){ult=s;fat.forEach((f,i)=>f.setAttribute('fill-opacity',i===s?.34:i%2?.05:.12));legenda($('leg-t'),'O mesmo ponto do céu: ',['Câncer'],' pelas estrelas, ',[SIGNOS[s]],' no horóscopo comum.')}
   },13000)
 }
-// 2 · Sideral: constelações fixas, o Sol percorre o ano e para em 5 de agosto
+// 2 · Sideral: constelações fixas; a Lua dá uma volta, depois o Sol dá a dele, sem pausa
 {
   const g=$('roda-s'),R=120,raio=lat=>R-lat*1.75,fat=[],desenho=[];
   SIGNOS.forEach((n,i)=>{
@@ -510,29 +510,42 @@ const legenda=(el,...p)=>el.replaceChildren(...p.map(x=>{if(typeof x==='string')
   });
   const halo=no(g,'circle',{r:15,fill:OURO,'fill-opacity':.25}),sol=no(g,'circle',{r:8,fill:'#F2CF85'});
   // Lua: disco escuro com a parte iluminada virada para o Sol
-  const PRATA='#DDE6F4',rastro=[.5,.36,.24,.14,.07].map(o=>no(g,'path',{fill:'none',stroke:PRATA,'stroke-width':4,'stroke-opacity':o})),lua=no(g,'g',{});
+  const PRATA='#DDE6F4',lua=no(g,'g',{});
   no(lua,'circle',{r:14,fill:PRATA,'fill-opacity':.16});no(lua,'circle',{r:8.5,fill:'#39445C',stroke:PRATA,'stroke-width':1});
   const luz=no(lua,'path',{fill:PRATA});
   const T={'text-anchor':'middle',x:180,'font-family':FONTE},N={...T,'font-size':18,'font-family':'Cinzel,Georgia,serif'};
   no(g,'text',{...T,y:135,fill:'#F2CF85','font-size':14},'Sol em');const nSol=no(g,'text',{...N,y:155,fill:CLARO});
-  no(g,'text',{...T,y:181,fill:PRATA,'font-size':14},'Lua');const nLua=no(g,'text',{...N,y:201,fill:CLARO});
+  const linhaLua=no(g,'g',{});no(linhaLua,'text',{...T,y:181,fill:PRATA,'font-size':14},'Lua em');const nLua=no(linhaLua,'text',{...N,y:201,fill:CLARO});
   const data=no(g,'text',{...T,y:227,fill:TEXTO,'font-size':14});
-  // Movimento contínuo, na proporção real. Um ano em 12,5 s; em 19 anos Sol e Lua voltam ao mesmo lugar, e o ciclo emenda.
-  const DIA=864e5,INI=Date.UTC(2026,0,1,15),ANO=12500,fmtD=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'});
-  const ondeLua=j=>{const l=sid(moonTrop(j),j);return[l,raio(5.13*Math.sin(rad(93.272+483202.0175*(j-2451545)/36525)))]};
-  legenda($('leg-s'),'Enquanto o ',['Sol'],' dá uma volta, a ',['Lua'],' dá mais de 13.');
-  let ult=-1;
-  tocar(g,$('toca-s'),19*ANO,t=>{
-    const dias=t/ANO*365.2422,ms=INI+dias*DIA,j=ms/DIA+2440587.5,lS=sid(sunTrop(j),j),sS=sig(lS),[x,y]=pt(lS,R);
+  // Ato 1: 27 dias até 5 de agosto (a Lua dá a volta). Ato 2: o resto do ano (só o Sol, acelerado). O fim emenda no começo.
+  const DIA=864e5,FIM=Date.UTC(2026,7,5,15),MES=27.3,A1=11000,A2=10000,LENTO=MES/A1;
+  // Acelera e desacelera aos poucos, sem nunca parar
+  const suave=u=>{const w=.14,v=1/(1-w);return u<w?v*u*u/(2*w):u>1-w?1-v*(1-u)**2/(2*w):v*(u-w/2)};
+  const fmtD=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'});
+  let ult='';
+  tocar(g,$('toca-s'),A1+A2,t=>{
+    const ato=t<A1?1:2,u=t-A1,dias=ato===1?LENTO*u:LENTO*u+(365.2422-MES-LENTO*A2)*suave(u/A2);
+    const ms=FIM+dias*DIA,j=ms/DIA+2440587.5,lS=sid(sunTrop(j),j),sS=sig(lS),[x,y]=pt(lS,R);
     for(const c of[halo,sol]){c.setAttribute('cx',f1(x));c.setAttribute('cy',f1(y))}
-    data.textContent=fmtD.format(ms);nSol.textContent=SIGNOS[sS];nLua.textContent=`${Math.floor(dias%365.2422/27.3217)+1}ª volta`;
-    const pontos=[0,1,2,3,4,5].map(k=>pt(...ondeLua(j-k)).map(f1).join(' '));
-    rastro.forEach((p,k)=>p.setAttribute('d',`M${pontos[k]}L${pontos[k+1]}`));
-    const lL=ondeLua(j)[0],e=norm(lL-lS),c=Math.cos(rad(e)),q=8.5,ang=rad(lL+GIRO),k=e<180?1:-1,giro=deg(Math.atan2(k*Math.cos(ang),k*Math.sin(ang)));
-    lua.setAttribute('transform',`translate(${pontos[0]}) rotate(${f1(giro)})`);
-    luz.setAttribute('d',`M0 ${-q}A${q} ${q} 0 0 1 0 ${q}A${(q*Math.abs(c)).toFixed(2)} ${q} 0 0 ${c>0?0:1} 0 ${-q}Z`);
-    if(sS!==ult){ult=sS;fat.forEach((f,i)=>f.setAttribute('fill-opacity',i===sS?.22:0));desenho.forEach((d,i)=>d.setAttribute('opacity',i===sS?1:.55))}
-  },ANO*.59)
+    data.textContent=fmtD.format(ms);nSol.textContent=SIGNOS[sS];
+    // Some no ato 2 (giraria rápido demais para acompanhar) e volta no fim
+    const op=ato===1?Math.min(1,t/600):Math.max(0,1-u/600);
+    lua.setAttribute('opacity',op.toFixed(2));linhaLua.setAttribute('opacity',op.toFixed(2));
+    let sL=-1;
+    if(op>0){
+      const lL=sid(moonTrop(j),j),lat=5.13*Math.sin(rad(93.272+483202.0175*(j-2451545)/36525)),[a,b]=pt(lL,raio(lat));sL=sig(lL);
+      const e=norm(lL-lS),c=Math.cos(rad(e)),q=8.5,ang=rad(lL+GIRO),k=e<180?1:-1,giro=deg(Math.atan2(k*Math.cos(ang),k*Math.sin(ang)));
+      lua.setAttribute('transform',`translate(${f1(a)} ${f1(b)}) rotate(${f1(giro)})`);
+      luz.setAttribute('d',`M0 ${-q}A${q} ${q} 0 0 1 0 ${q}A${(q*Math.abs(c)).toFixed(2)} ${q} 0 0 ${c>0?0:1} 0 ${-q}Z`);
+      nLua.textContent=SIGNOS[sL]
+    }
+    const chave=[sS,sL,ato].join();
+    if(chave!==ult){ult=chave;
+      fat.forEach((f,i)=>{f.setAttribute('fill',i===sS?OURO:PRATA);f.setAttribute('fill-opacity',i===sS?.22:i===sL?.16:0)});
+      desenho.forEach((d,i)=>d.setAttribute('opacity',i===sS||i===sL?1:.55));
+      if(ato===1)legenda($('leg-s'),'As estrelas ficam. A ',['Lua'],' dá a volta em cerca de 27 dias.');
+      else legenda($('leg-s'),'O ',['Sol'],' leva um ano para dar a mesma volta.')}
+  },A1-1)
 }
 }
 </script>
