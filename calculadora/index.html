@@ -48,9 +48,6 @@ h3{font-size:22px}
 :focus-visible{outline:2px solid var(--claro);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.faixa{display:block;background:var(--ouro);color:#141A28;text-align:center;text-decoration:none;font-size:16px;line-height:1.35;padding:10px 16px}
-.faixa strong{display:block;font:600 21px/1.2 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
-.faixa b{font-weight:600;white-space:nowrap}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:14px;line-height:1.25}
 .logo-mark{width:38px;height:38px;flex:none}
@@ -156,7 +153,6 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
-<a class="faixa promo" href="#oferta"><strong>Por tempo limitado</strong> Mapa completo por <b>R$ 247</b></a>
 <header><div class="w">
   <a href="#topo" class="logo" aria-label="I.A.S., início">
     <svg class="logo-mark" viewBox="0 0 400 400" aria-label="Emblema I.A.S.">
@@ -259,6 +255,12 @@ footer p+p{margin-top:8px}
     <li><b>Mapa gravado</b>Você recebe a gravação pelo WhatsApp e revê quando quiser, no seu tempo.</li>
     <li><b>Entrega particular</b>A gravação é enviada só a você e não é publicada.</li>
   </ul>
+  <!-- O preço só aparece depois do cálculo -->
+  <div id="antes-valor">
+    <p>Primeiro, descubra grátis seus três signos.</p>
+    <a class="btn" href="#topo">Fazer meu cálculo grátis</a>
+  </div>
+  <div id="valor" hidden>
   <div class="promo">
     <h3 class="garrafal">Por tempo limitado</h3>
   </div>
@@ -270,6 +272,7 @@ footer p+p{margin-top:8px}
   <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
   <p class="nota">Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
   <p class="nota" style="margin-top:8px">Seus dados são usados só para preparar o seu mapa. <a href="#privacidade">Veja como cuidamos deles</a>.</p>
+  </div>
 </div></div></section>
 
 <!-- 5 · ASTRÓLOGOS (bios iguais às do site oficial) -->
@@ -509,7 +512,7 @@ $('calc').addEventListener('submit',ev=>{
   $('cta').href='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero garantir uma vaga para o mapa completo com 2027.`);
   const casa=desenharMapa(j,P,sem,`${lugar.nome.split(',').slice(0,2).join(',')} · ${d} de ${$('mes').selectedOptions[0].text.toLowerCase()} de ${a}${sem?'':`, ${$('hora').value}`}`);
   if(!sem)P.slice(1).forEach((p,n)=>caixa.children[n+1].querySelector('.grau').append(`, casa ${casa(p.i)}`));
-  $('comp-status').textContent='';$('resultado').hidden=false;$('resultado').scrollIntoView();$('resultado').focus({preventScroll:true})
+  $('comp-status').textContent='';$('valor').hidden=false;$('antes-valor').hidden=true;$('resultado').hidden=false;$('resultado').scrollIntoView();$('resultado').focus({preventScroll:true})
 });
 $('compartilhar').addEventListener('click',async()=>{
   const text=`Meu mapa na astrologia védica: ${resumo}. Descubra o seu, é grátis:`,url='https://calculadora.institutoias.com/';
