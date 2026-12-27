@@ -130,6 +130,9 @@ figcaption{max-width:440px}
 .agenda{border:1px solid var(--ouro);padding:18px 20px;margin-top:26px;text-align:left}
 .agenda b{display:block;color:var(--ouro);font-weight:500;font-size:19px}
 .oferta .btn{margin:22px 0 14px}
+.logo-abaixo{margin-top:56px;padding:40px 28px 32px;background:var(--card);border:1px solid var(--ouro)}
+.logo-abaixo .garrafal{margin-top:28px}
+@media(max-width:480px){.logo-abaixo{padding:32px 18px 26px}.logo-abaixo .btn{width:100%}}
 
 .bios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:28px}
 @media(max-width:720px){.bios{grid-template-columns:minmax(0,1fr)}}
@@ -214,17 +217,28 @@ footer p+p{margin-top:8px}
     <div class="lista">
       <ul id="m-lista"></ul>
       <div class="acoes">
-        <a class="btn" href="#oferta">Quero o mapa completo</a>
         <button class="btn vazado" type="button" id="compartilhar">Compartilhar</button>
       </div>
       <p class="nota" id="comp-status" role="status" style="margin-top:10px"></p>
     </div>
   </div>
+  <!-- Oferta, 1º momento (o 2º está em #oferta) -->
+  <div class="oferta logo-abaixo">
+    <h2>Acenda <em>os outros sete pontos</em> do seu mapa</h2>
+    <p>Luis Nascimento e Krsna Kathamrta Dasa gravam a leitura comentada do seu mapa completo, com o que você precisa saber para 2027.</p>
+    <h3 class="garrafal promo">Por tempo limitado</h3>
+    <p class="p-rotulo">Preço de lançamento</p>
+    <div class="preco">R$ 247</div>
+    <p>à vista, ou em 3 vezes sem juros no cartão</p>
+    <p class="promo">Depois do lançamento, o valor passa a R$&nbsp;397.</p>
+    <a class="btn cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330">Quero meu mapa completo</a>
+    <p class="nota">Agenda limitada dos astrólogos. Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
+  </div>
 </div></section>
 
 <!-- 3 · POR QUE MUDA (duas animações com a mesma roda) -->
 <section class="porque" id="porque"><div class="w">
-  <h2>Por que o seu signo <em>pode ser outro</em></h2>
+  <h2 id="pq-titulo">Por que o seu signo <em>pode ser outro</em></h2>
   <p class="intro">Existem duas formas de medir o zodíaco. Há cerca de 1.700 anos, elas davam o mesmo resultado. Hoje, estão 24 graus separadas.</p>
   <div class="rodas">
     <figure>
@@ -244,8 +258,27 @@ footer p+p{margin-top:8px}
   </div>
 </div></section>
 
+<!-- 5 · ASTRÓLOGOS (bios iguais às do site oficial) -->
+<section class="fundo"><div class="w">
+  <h2>Quem vai ler <em>o seu mapa</em></h2>
+  <div class="bios">
+    <div class="bio"><img src="luis.jpg" alt="Luis Nascimento" loading="lazy"><div>
+      <h3>Luis Nascimento</h3>
+      <p class="cargo">Diretor técnico e astrólogo</p>
+      <p>Estuda ciências védicas há uma década e é astrólogo profissional há 6 anos, com centenas de clientes atendidos.</p>
+      <p>É praticante no caminho espiritual da Brahma-Madhva-Gaudiya Sampradaya, formado em Ciências Econômicas pela USP e Fiscal de Receitas Estaduais concursado há 12 anos.</p>
+    </div></div>
+    <div class="bio"><img src="katha.jpg" alt="Krsna Kathamrta Dasa" loading="lazy"><div>
+      <h3>Krsna Kathamrta Dasa</h3>
+      <p class="cargo">Diretor de ensino e tradição</p>
+      <p>Cléber Santos é astrólogo védico, terapeuta ayurvédico e professor de hatha-yoga, com mais de 27 anos no caminho do yoga e nas práticas vaishnavas.</p>
+      <p>É iniciado sacerdote (brahmana) na Brahma-Madhva-Gaudiya Sampradaya e formado em teologia e filosofia védica pelo Instituto Jaladuta. Foi monge Hare Krsna.</p>
+    </div></div>
+  </div>
+</div></section>
+
 <!-- 4 · OFERTA -->
-<section id="oferta" class="fundo"><div class="w"><div class="oferta">
+<section id="oferta"><div class="w"><div class="oferta">
   <h2>Seu <em>mapa completo</em>, com o que você precisa saber para <em>2027</em></h2>
   <p>Luis Nascimento e Krsna Kathamrta Dasa estudam o seu mapa e gravam a leitura comentada, só para você.</p>
   <ul>
@@ -264,35 +297,16 @@ footer p+p{margin-top:8px}
   <div class="promo">
     <h3 class="garrafal">Por tempo limitado</h3>
   </div>
-  <p id="p-rotulo">Preço de lançamento</p>
-  <div class="preco" id="p-valor">R$ 247</div>
+  <p class="p-rotulo">Preço de lançamento</p>
+  <div class="preco">R$ 247</div>
   <p>à vista, ou em 3 vezes sem juros no cartão</p>
-  <p class="promo" id="p-depois">Depois do lançamento, o valor passa a R$&nbsp;397.</p>
+  <p class="promo">Depois do lançamento, o valor passa a R$&nbsp;397.</p>
   <div class="agenda"><b id="v-titulo">Agenda limitada dos astrólogos</b>Cada mapa é estudado e gravado individualmente pelos dois astrólogos. Por isso, só atendemos um número limitado de pessoas por semana, por ordem de confirmação.</div>
-  <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
+  <a class="btn cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
   <p class="nota">Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
   <p class="nota" style="margin-top:8px">Seus dados são usados só para preparar o seu mapa. <a href="#privacidade">Veja como cuidamos deles</a>.</p>
   </div>
 </div></div></section>
-
-<!-- 5 · ASTRÓLOGOS (bios iguais às do site oficial) -->
-<section><div class="w">
-  <h2>Quem vai ler <em>o seu mapa</em></h2>
-  <div class="bios">
-    <div class="bio"><img src="luis.jpg" alt="Luis Nascimento" loading="lazy"><div>
-      <h3>Luis Nascimento</h3>
-      <p class="cargo">Diretor técnico e astrólogo</p>
-      <p>Estuda ciências védicas há uma década e é astrólogo profissional há 6 anos, com centenas de clientes atendidos.</p>
-      <p>É praticante no caminho espiritual da Brahma-Madhva-Gaudiya Sampradaya, formado em Ciências Econômicas pela USP e Fiscal de Receitas Estaduais concursado há 12 anos.</p>
-    </div></div>
-    <div class="bio"><img src="katha.jpg" alt="Krsna Kathamrta Dasa" loading="lazy"><div>
-      <h3>Krsna Kathamrta Dasa</h3>
-      <p class="cargo">Diretor de ensino e tradição</p>
-      <p>Cléber Santos é astrólogo védico, terapeuta ayurvédico e professor de hatha-yoga, com mais de 27 anos no caminho do yoga e nas práticas vaishnavas.</p>
-      <p>É iniciado sacerdote (brahmana) na Brahma-Madhva-Gaudiya Sampradaya e formado em teologia e filosofia védica pelo Instituto Jaladuta. Foi monge Hare Krsna.</p>
-    </div></div>
-  </div>
-</div></section>
 
 <!-- 6 · DÚVIDAS -->
 <section class="fundo"><div class="w"><div class="faq">
@@ -389,7 +403,7 @@ const $=id=>document.getElementById(id);
 // vagas: quantas restam de verdade; null = não mostra número.
 const PROMO={ativa:true,precoNormal:'R$ 397',vagas:null};
 if(PROMO.vagas>0)$('v-titulo').textContent=PROMO.vagas===1?'Resta 1 vaga na agenda de lançamento':`Restam ${PROMO.vagas} vagas na agenda de lançamento`;
-if(!PROMO.ativa){document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal}
+if(!PROMO.ativa){document.querySelectorAll('.promo').forEach(e=>e.hidden=true);document.querySelectorAll('.p-rotulo').forEach(e=>e.textContent='Investimento');document.querySelectorAll('.preco').forEach(e=>e.textContent=PROMO.precoNormal)}
 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').forEach((m,i)=>$('mes').add(new Option(m,i+1)));
 
 // ── Cidades: as do Brasil vêm de cidades.js; as de fora, do OpenStreetMap, só quando a pessoa pede
@@ -509,7 +523,8 @@ $('calc').addEventListener('submit',ev=>{
   else{const g=P[0].s%30;if(g<1.5||g>28.5)av.push('Seu ascendente está bem na divisa entre dois signos: poucos minutos de diferença na hora de nascimento podem mudá-lo e, com ele, todas as casas.')}
   $('r-aviso').textContent=av.join(' ');$('r-aviso').hidden=!av.length;
   resumo=P.map(p=>`${p.k} em ${SIGNOS[p.i]}`).join(', ');
-  $('cta').href='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero garantir uma vaga para o mapa completo com 2027.`);
+  const zap='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero garantir uma vaga para o mapa completo com 2027.`);document.querySelectorAll('.cta').forEach(e=>e.href=zap);
+  $('pq-titulo').innerHTML=mudou?'Por que o seu signo <em>mudou</em>':'Por que o signo <em>pode mudar</em>';
   const casa=desenharMapa(j,P,sem,`${lugar.nome.split(',').slice(0,2).join(',')} · ${d} de ${$('mes').selectedOptions[0].text.toLowerCase()} de ${a}${sem?'':`, ${$('hora').value}`}`);
   if(!sem)P.slice(1).forEach((p,n)=>caixa.children[n+1].querySelector('.grau').append(`, casa ${casa(p.i)}`));
   $('comp-status').textContent='';$('valor').hidden=false;$('antes-valor').hidden=true;$('resultado').hidden=false;$('resultado').scrollIntoView();$('resultado').focus({preventScroll:true})
