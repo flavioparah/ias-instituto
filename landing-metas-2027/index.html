@@ -38,6 +38,7 @@ a{color:inherit}
 section{padding:72px 0}
 .fundo{background:var(--fundo);border-block:1px solid var(--linha)}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;color:var(--claro);line-height:1.15;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--ouro)}
 h1{font-size:clamp(30px,4.4vw,50px)}
 h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:18px}
 h3{font-size:22px}
@@ -142,7 +143,7 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 
-<a class="faixa promo" href="#oferta"><strong>Por tempo limitado</strong> Mapa completo por <b>R$ 247</b> até <span data-ate>10 de janeiro</span></a>
+<a class="faixa promo" href="#oferta"><strong>Por tempo limitado</strong> Mapa completo por <b>R$ 247</b></a>
 <header><div class="w">
   <a href="#topo" class="logo" aria-label="I.A.S., início">
     <svg class="logo-mark" viewBox="0 0 400 400" aria-label="Emblema I.A.S.">
@@ -161,7 +162,7 @@ footer p+p{margin-top:8px}
 <!-- 1 · CALCULADORA -->
 <section id="topo" class="hero"><div class="w">
   <div>
-    <h1>Descubra grátis seu ascendente, sua Lua e seu Sol na astrologia védica</h1>
+    <h1>Descubra grátis seu <em>ascendente, sua Lua e seu Sol</em> na astrologia védica</h1>
     <p>Quando o mapa é calculado pelas estrelas, <strong>cerca de 8 em cada 10 signos mudam</strong>. Conheça a sua natureza pelo céu real do seu nascimento.</p>
   </div>
   <form id="calc" novalidate>
@@ -194,7 +195,7 @@ footer p+p{margin-top:8px}
   <p class="aviso" id="r-aviso" hidden></p>
   <div class="falta">
     <div>
-      <h2>Estes são três pontos.<br>O seu mapa tem mais sete.</h2>
+      <h2>Estes são três pontos.<br>O seu mapa tem <em>mais sete</em>.</h2>
       <p>Cada um dos outros planetas cuida de uma parte da sua vida. E o momento em que eles agem mostra o que 2027 pede de você.</p>
       <div class="acoes">
         <a class="btn" href="#oferta">Quero o mapa completo</a>
@@ -216,18 +217,18 @@ footer p+p{margin-top:8px}
 
 <!-- 3 · POR QUE MUDA (duas animações com a mesma roda) -->
 <section class="porque" id="porque"><div class="w">
-  <h2>Por que o seu signo pode ser outro</h2>
+  <h2>Por que o seu signo <em>pode ser outro</em></h2>
   <p class="intro">Existem duas formas de medir o zodíaco. Há cerca de 1.700 anos, elas davam o mesmo resultado. Hoje, estão 24 graus separadas.</p>
   <div class="rodas">
     <figure>
-      <h3>Horóscopo comum: a medida se desloca</h3>
+      <h3>Horóscopo comum: <em>a medida se desloca</em></h3>
       <svg id="roda-t" viewBox="0 -14 360 374" role="img" aria-label="Animação: do ano 285 a 2026, os signos do horóscopo comum se deslocam 24 graus em relação às estrelas"></svg>
       <p class="legenda" id="leg-t"></p>
       <button class="toca" type="button" id="toca-t">Pausar</button>
       <figcaption>A astrologia tropical conta os signos a partir do equinócio de março. Como o eixo da Terra gira devagar, esse ponto anda cerca de 1 grau a cada 72 anos em relação às estrelas.</figcaption>
     </figure>
     <figure>
-      <h3>Astrologia védica: as estrelas são a régua</h3>
+      <h3>Astrologia védica: <em>as estrelas são a régua</em></h3>
       <svg id="roda-s" viewBox="0 -14 360 374" role="img" aria-label="Animação: as doze constelações ficam fixas; a Lua dá a volta nelas em cerca de 27 dias e, em seguida, o Sol dá a dele em um ano"></svg>
       <p class="legenda" id="leg-s"></p>
       <button class="toca" type="button" id="toca-s">Pausar</button>
@@ -238,7 +239,7 @@ footer p+p{margin-top:8px}
 
 <!-- 4 · OFERTA -->
 <section id="oferta" class="fundo"><div class="w"><div class="oferta">
-  <h2>Seu mapa completo, com o que você precisa saber para 2027</h2>
+  <h2>Seu <em>mapa completo</em>, com o que você precisa saber para <em>2027</em></h2>
   <p>Luis Nascimento e Krsna Kathamrta Dasa estudam o seu mapa e gravam a leitura comentada, só para você.</p>
   <ul>
     <li><b>Todos os planetas do seu mapa</b>Seu jeito de amar, trabalhar e decidir, com pontos fortes e desafios.</li>
@@ -253,7 +254,7 @@ footer p+p{margin-top:8px}
   <p id="p-rotulo">Preço de lançamento</p>
   <div class="preco" id="p-valor">R$ 247</div>
   <p>à vista, ou em 3 vezes sem juros no cartão</p>
-  <p class="promo" id="p-depois">Depois de <span data-ate>10 de janeiro</span>, o valor passa a R$&nbsp;397.</p>
+  <p class="promo" id="p-depois">Depois do lançamento, o valor passa a R$&nbsp;397.</p>
   <div class="agenda"><b id="v-titulo">Agenda limitada dos astrólogos</b>Cada mapa é estudado e gravado individualmente pelos dois astrólogos. Por isso, só atendemos um número limitado de pessoas por semana, por ordem de confirmação.</div>
   <a class="btn" id="cta" target="_blank" rel="noopener" href="https://wa.me/5591980927330?text=Ol%C3%A1%21+Quero+garantir+uma+vaga+para+o+mapa+completo+com+2027.">Garantir minha vaga pelo WhatsApp</a>
   <p class="nota">Garantia de 7 dias: se não gostar, devolvemos o valor integral.</p>
@@ -262,7 +263,7 @@ footer p+p{margin-top:8px}
 
 <!-- 5 · ASTRÓLOGOS (bios iguais às do site oficial) -->
 <section><div class="w">
-  <h2>Quem vai ler o seu mapa</h2>
+  <h2>Quem vai ler <em>o seu mapa</em></h2>
   <div class="bios">
     <div class="bio"><img src="luis.jpg" alt="Luis Nascimento" loading="lazy"><div>
       <h3>Luis Nascimento</h3>
@@ -285,14 +286,13 @@ footer p+p{margin-top:8px}
   <details><summary>O cálculo é preciso?</summary><p>Sim. Comparamos esta calculadora com a Swiss Ephemeris, referência em programas de astrologia, em 5.000 nascimentos: o ascendente deu o mesmo signo em todos, e o Sol e a Lua em 99,9% deles. A posição dos astros é astronomia. O significado de cada posição vem da tradição védica.</p></details>
   <details><summary>Então o meu signo estava errado?</summary><p>São dois sistemas de medida. O horóscopo comum mede pelas estações do ano; o védico mede pelas estrelas. Leia os dois resultados e veja em qual você se reconhece.</p></details>
   <details><summary>Não sei a hora em que nasci. E agora?</summary><p>Você ainda descobre o Sol e a Lua. O ascendente muda de signo a cada duas horas, em média, por isso precisa da hora. Ela costuma estar na certidão de nascimento ou no registro da maternidade.</p></details>
-  <details class="promo"><summary>Até quando vale o preço de lançamento?</summary><p>Até <span data-ate>10 de janeiro</span>, às 23h59 (horário de Brasília), ou até a agenda de lançamento ser preenchida. Vale a data em que você confirma a vaga, mesmo que a gravação seja entregue depois.</p></details>
   <details><summary>O que acontece depois que eu chamo no WhatsApp?</summary><p>Você confirma o prazo de entrega, recebe o link de pagamento (cartão, Pix ou boleto) e envia data, hora e cidade de nascimento. Os astrólogos estudam o seu mapa, gravam a leitura e enviam a gravação para você.</p></details>
   <details><summary>Vocês guardam os meus dados?</summary><p>A calculadora não guarda sua data, hora ou cidade. Se você contratar o mapa, usamos seus dados só para prepará-lo, como explicamos em <a href="#privacidade">Privacidade</a>.</p></details>
 </div></div></section>
 
 <!-- 7 · PRIVACIDADE (LGPD, Lei 13.709/2018) -->
 <section id="privacidade"><div class="w"><div class="priv">
-  <h2>Privacidade e proteção de dados</h2>
+  <h2>Privacidade e <em>proteção de dados</em></h2>
   <p>O I.A.S., Instituto de Astrologia Sideral, é responsável pelos dados tratados aqui e segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
   <h3>Na calculadora grátis</h3>
   <p>O cálculo acontece no seu aparelho. Não recebemos nem guardamos sua data, hora e cidade. Se você buscar uma cidade fora do Brasil, só o texto dessa busca vai para o OpenStreetMap. Esta página não usa cookies nem ferramentas de rastreamento. Como em qualquer site, o servidor pode registrar dados técnicos de acesso, como o endereço IP, por segurança.</p>
@@ -357,17 +357,11 @@ function fusoLocal(tz,ano,mes,dia,h,m){
 const $=id=>document.getElementById(id);
 
 // ── PROMOÇÃO DE LANÇAMENTO: edite só aqui. Use apenas dados reais.
-// fim: quando o preço sobe (a página muda sozinha). vagas: quantas restam de verdade; null = não mostra número.
-const PROMO={fim:'2027-01-10T23:59:59-03:00',preco:'R$ 247',precoNormal:'R$ 397',vagas:null};
-const fimPromo=Date.parse(PROMO.fim);
-document.querySelectorAll('[data-ate]').forEach(e=>e.textContent=new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(fimPromo));
+// ativa: troque para false quando a promoção acabar (some o "Por tempo limitado" e entra o preço normal).
+// vagas: quantas restam de verdade; null = não mostra número.
+const PROMO={ativa:true,precoNormal:'R$ 397',vagas:null};
 if(PROMO.vagas>0)$('v-titulo').textContent=PROMO.vagas===1?'Resta 1 vaga na agenda de lançamento':`Restam ${PROMO.vagas} vagas na agenda de lançamento`;
-// Fim do prazo: some o que é da promoção e entra o preço normal
-function conferirPrazo(){
-  if(Date.now()<fimPromo){setTimeout(conferirPrazo,30000);return}
-  document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal
-}
-conferirPrazo();
+if(!PROMO.ativa){document.querySelectorAll('.promo').forEach(e=>e.hidden=true);$('p-rotulo').textContent='Investimento';$('p-valor').textContent=PROMO.precoNormal}
 'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ').forEach((m,i)=>$('mes').add(new Option(m,i+1)));
 
 // ── Cidades: as do Brasil vêm de cidades.js; as de fora, do OpenStreetMap, só quando a pessoa pede
@@ -423,6 +417,7 @@ $('calc').addEventListener('submit',ev=>{
   });
   const n=P.length,num=['nenhum','um','dois','três'];
   $('r-titulo').textContent=mudou===n?`Seus ${num[n]} signos mudaram`:mudou>1?`${num[mudou][0].toUpperCase()+num[mudou].slice(1)} dos seus signos mudaram`:mudou?'Um dos seus signos mudou':'Seus signos continuam os mesmos';
+  $('r-titulo').innerHTML=$('r-titulo').textContent.replace(/(mudaram|mudou|os mesmos)$/,'<em>$1</em>');
   $('r-placar').textContent=mudou?'É assim que o céu estava no seu nascimento, medido pelas estrelas. Leia e veja se você se reconhece.':sem?'Seus astros estavam no fim de cada signo, na faixa em que os dois zodíacos coincidem.':'Isso é raro: acontece com cerca de 1 em cada 100 pessoas. Os dois zodíacos concordam sobre você.';
   // Avisos honestos sobre hora desconhecida e astro perto da divisa
   const av=[];
