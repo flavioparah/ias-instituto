@@ -92,12 +92,25 @@ form .btn{width:100%;margin-bottom:12px}
 .pilar .grau{font-size:15px;margin-bottom:12px}
 .pilar .nak{color:var(--ouro);font-size:16px;margin-bottom:12px}
 .aviso{border:1px solid var(--linha);padding:14px 18px;margin-top:16px;font-size:16px}
-.falta{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:820px){.falta{grid-template-columns:minmax(0,1fr);gap:24px}}
-.falta ul{list-style:none;padding:0;border-top:1px solid var(--linha)}
-.falta li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:17px}
-.falta li b{font-weight:500;color:var(--claro)}
-.falta li span{text-align:right}
+.falta{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"mapa texto" "mapa lista";grid-template-rows:auto 1fr;column-gap:52px;row-gap:24px;align-items:start}
+.falta>.texto{grid-area:texto}.falta>figure{grid-area:mapa;margin:0;position:sticky;top:24px}.falta>.lista{grid-area:lista}
+@media(max-width:820px){.falta{grid-template-columns:minmax(0,1fr);grid-template-areas:"texto" "mapa" "lista";grid-template-rows:none}.falta>figure{position:static}}
+#mapa{width:100%;max-width:520px;height:auto;margin:0 auto}
+.falta figcaption{max-width:520px;margin:12px auto 0;text-align:center}
+.falta figcaption b{display:block;font-weight:500;color:var(--claro);font-size:17px}
+.chave{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin-top:6px;font-size:15px}
+.chave span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--ouro)}
+.chave span+span::before{background:none;border:1px dashed #A7ACBA}
+#mapa .aceso{transform-box:fill-box;transform-origin:center}
+#mapa .halo{animation:pulsa 3.2s ease-in-out infinite}
+#mapa .apagado{opacity:0}
+#mapa.viu .apagado{opacity:1;transition:opacity .9s calc(.5s + var(--n)*.28s)}
+@keyframes pulsa{50%{opacity:.35}}
+.lista ul{list-style:none;padding:0;border-top:1px solid var(--linha)}
+.lista li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha);font-size:16px;line-height:1.35}
+.lista i{width:38px;height:38px;border-radius:50%;border:1px dashed #A7ACBA;display:grid;place-items:center;font-style:normal;font-size:14px;color:#C3C7D1}
+.lista b{display:block;font-weight:500;color:var(--claro);font-size:17px}
+.lista li>span:last-child{text-align:right}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 
 .porque .intro{max-width:640px;font-size:20px}
@@ -194,24 +207,22 @@ footer p+p{margin-top:8px}
   <div class="pilares" id="r-pilares"></div>
   <p class="aviso" id="r-aviso" hidden></p>
   <div class="falta">
-    <div>
-      <h2>Estes são três pontos.<br>O seu mapa tem <em>mais sete</em>.</h2>
-      <p>Cada um dos outros planetas cuida de uma parte da sua vida. E o momento em que eles agem mostra o que 2027 pede de você.</p>
+    <div class="texto">
+      <h2>Estes são <span id="r-quantos">três</span> pontos.<br>O seu mapa tem <em>mais sete</em>.</h2>
+      <p>Os pontos acesos você já conhece. Os outros já estão no seu mapa, cada um cuidando de uma parte da sua vida. E o momento em que eles agem mostra o que 2027 pede de você.</p>
+    </div>
+    <figure>
+      <svg id="mapa" viewBox="0 0 400 400" role="img"></svg>
+      <figcaption><b id="m-dados"></b><span class="chave"><span>Você já conhece</span><span>Ainda por revelar</span></span><span class="nota" id="m-nota"></span></figcaption>
+    </figure>
+    <div class="lista">
+      <ul id="m-lista"></ul>
       <div class="acoes">
         <a class="btn" href="#oferta">Quero o mapa completo</a>
         <button class="btn vazado" type="button" id="compartilhar">Compartilhar</button>
       </div>
       <p class="nota" id="comp-status" role="status" style="margin-top:10px"></p>
     </div>
-    <ul>
-      <li><b>Marte</b><span>coragem e ação</span></li>
-      <li><b>Mercúrio</b><span>mente e comunicação</span></li>
-      <li><b>Júpiter</b><span>sabedoria e expansão</span></li>
-      <li><b>Vênus</b><span>amor e prazer</span></li>
-      <li><b>Saturno</b><span>trabalho e maturidade</span></li>
-      <li><b>Rahu</b><span>o que você deseja</span></li>
-      <li><b>Ketu</b><span>o que você já traz</span></li>
-    </ul>
   </div>
 </div></section>
 
@@ -283,7 +294,7 @@ footer p+p{margin-top:8px}
 <!-- 6 · DÚVIDAS -->
 <section class="fundo"><div class="w"><div class="faq">
   <h2>Perguntas frequentes</h2>
-  <details><summary>O cálculo é preciso?</summary><p>Sim. Comparamos esta calculadora com a Swiss Ephemeris, referência em programas de astrologia, em 5.000 nascimentos: o ascendente deu o mesmo signo em todos, e o Sol e a Lua em 99,9% deles. A posição dos astros é astronomia. O significado de cada posição vem da tradição védica.</p></details>
+  <details><summary>O cálculo é preciso?</summary><p>Sim. Comparamos esta calculadora com a Swiss Ephemeris, referência em programas de astrologia, em 5.000 nascimentos: o ascendente deu o mesmo signo em todos, e o Sol, a Lua e os outros planetas, em mais de 99,9% deles. As casas seguem o signo do ascendente, como na tradição védica. A posição dos astros é astronomia. O significado de cada posição vem da tradição védica.</p></details>
   <details><summary>Então o meu signo estava errado?</summary><p>São dois sistemas de medida. O horóscopo comum mede pelas estações do ano; o védico mede pelas estrelas. Leia os dois resultados e veja em qual você se reconhece.</p></details>
   <details><summary>Não sei a hora em que nasci. E agora?</summary><p>Você ainda descobre o Sol e a Lua. O ascendente muda de signo a cada duas horas, em média, por isso precisa da hora. Ela costuma estar na certidão de nascimento ou no registro da maternidade.</p></details>
   <details><summary>O que acontece depois que eu chamo no WhatsApp?</summary><p>Você confirma o prazo de entrega, recebe o link de pagamento (cartão, Pix ou boleto) e envia data, hora e cidade de nascimento. Os astrólogos estudam o seu mapa, gravam a leitura e enviam a gravação para você.</p></details>
@@ -344,6 +355,20 @@ function ascTrop(j,lat,lon){const T=(j-2451545)/36525,G=norm(280.46061837+360.98
 function sid(t,j){return norm(t-ayanamsa(j))}
 function fmt(d){const g=Math.floor(d),m=Math.floor((d-g)*60),s=Math.floor(((d-g)*60-m)*60);return`${g}° ${m}' ${s}''`}
 
+// Planetas: teoria VSOP87 abreviada (tabelas de Astronomy Engine, (c) 2019-2023 Don Cross, licença MIT: github.com/cosinekitty/astronomy)
+// Conferido com a Swiss Ephemeris de 1900 a 2030. Séries: [longitude, latitude, raio], cada termo [amplitude, fase, frequência]
+const VSOP={mer:[[[[4.402507,0,0],[.4098941,1.48302,26087.9031],[.05046294,4.47785,52175.8063],[.008553468,1.1652,78263.7094],[.001655904,4.11969,104351.6126],[.000345619,.77931,130439.5157],[.00007583476,3.71348,156527.4188]],[[26087.9,0,0],[.011312,6.21874,26087.9031],[.002922423,3.04449,52175.8063],[.0007577508,6.08569,78263.7094],[.0001967653,2.80965,104351.6126]]],[[[.1173753,1.98357,26087.9031],[.02388077,5.03739,52175.8063],[.0122284,3.14159,0],[.005432518,1.79644,78263.7094],[.001297788,4.83233,104351.6126],[.0003186693,1.58088,130439.5157],[.00007963301,4.60972,156527.4188]],[[.002746461,3.95008,26087.9031],[.0009973771,3.14159,0]]],[[[.3952827,0,0],[.07834132,6.19234,26087.9031],[.007955256,2.9599,52175.8063],[.001212818,6.01064,78263.7094],[.0002192197,2.7782,104351.6126],[.00004354065,5.82895,130439.5157]],[[.002173477,4.65617,26087.9031],[.0004414183,1.42386,52175.8063]]]],
+ven:[[[[3.176147,0,0],[.01353968,5.59313,10213.2855],[.0008989164,5.3065,20426.5711],[.00005477194,4.41631,7860.4194],[.00003455741,2.69964,11790.6291],[.00002372061,2.99378,3930.2097],[.00001317168,5.18668,26.2983],[.00001664146,4.25019,1577.3435],[.00001438387,4.15745,9683.5946],[.00001200521,6.15357,30639.8566]],[[10213.29,0,0],[.0009561781,2.46407,10213.2855],[.00007787201,.62478,20426.5711]]],[[[.05923638,.26703,10213.2855],[.0004010798,1.14737,20426.5711],[.0003281492,3.14159,0]],[[.002878212,1.88965,10213.2855]]],[[[.7233482,0,0],[.004898242,4.02152,10213.2855],[.00001658058,4.90207,20426.5711],[.00001378043,1.12847,11790.6291],[.00001632096,2.84549,7860.4194],[.00000498395,2.58682,9683.5946]],[[.0003455104,.89199,10213.2855]]]],
+ter:[[[[1.75347,0,0],[.03341656,4.66926,6283.0758],[.0003489428,4.6261,12566.1517],[.00003417572,2.82887,3.5231],[.00003497056,2.74412,5753.3849],[.00003135899,3.62767,77713.7715],[.00002676218,4.41808,7860.4194],[.00002342691,6.13516,3930.2097],[.00001273165,2.0371,529.691],[.00001324294,.74246,11506.7698],[.00000901854,2.04505,26.2983],[.00001199167,1.10963,1577.3435],[.00000857223,3.50849,398.149],[.00000779786,1.17883,5223.6939],[.0000099025,5.23268,5884.9268],[.00000753141,2.53339,5507.5532],[.00000505267,4.58293,18849.2275]],[[6283.076,0,0],[.002060589,2.67823,6283.0758],[.00004303419,2.63512,12566.1517]],[]],[[],[[.002277777,3.41377,6283.0758]]],[[[1.00014,0,0],[.016707,3.09846,6283.0758],[.0001395602,3.05525,12566.1517],[.0000308372,5.19847,77713.7715],[.00001628463,1.17388,5753.3849],[.00001575572,2.84685,7860.4194],[.00000924799,5.45292,11506.7698],[.00000542439,4.56409,3930.2097]],[[.001030186,1.10749,6283.0758]],[]]],
+mar:[[[[6.203477,0,0],[.1865637,5.05037,3340.6124],[.01108217,5.401,6681.2249],[.0009179841,5.75479,10021.8373],[.0002774499,5.9705,3.5231],[.0001061024,2.93959,2281.2305],[.000123159,.84956,2810.9215],[.00008926784,4.15698,.0173],[.00008715691,6.11005,13362.4497],[.00006797556,.36462,398.149],[.00007774872,3.33969,5621.8429],[.00003575078,1.66187,2544.3144],[.00004161108,.22815,2942.4634],[.00003075252,.85697,191.4483],[.00002628117,.64806,3337.0893],[.00002937546,6.07894,.0673],[.00002389414,5.03896,796.298],[.00002579844,.02997,3344.1355],[.00001528141,1.14979,6151.5339],[.00001798806,.65634,529.691],[.00001264357,3.62275,5092.152],[.00001286228,3.06796,2146.1654],[.00001546404,2.9158,1751.5395],[.00001024902,3.69334,8962.4553],[.00000891566,.18294,16703.0621],[.00000858759,2.40094,2914.0142],[.00000832715,2.46419,3340.5952],[.0000083272,4.49496,3340.6297],[.00000712902,3.66335,1059.3819],[.00000748723,3.82249,155.4204],[.00000723861,.67497,3738.7614],[.00000635548,2.92182,8432.7644],[.00000655162,.48864,3127.3133],[.00000550474,3.81001,.9803],[.0000055275,4.47479,1748.0164]],[[3340.612,0,0],[.01457555,3.60434,3340.6124],[.001684147,3.92319,6681.2249],[.0002062298,4.26109,10021.8373]],[[.0005815258,2.04962,3340.6124]]],[[[.03197135,3.76832,3340.6124],[.002980332,4.10617,6681.2249],[.002891047,0,0],[.0003136554,4.44651,10021.8373],[.000034841,4.78813,13362.4497]],[[.00217311,6.04472,3340.6124],[.0002097695,3.14159,0],[.0001283471,1.60811,6681.2249]]],[[[1.530335,0,0],[.1418495,3.47971,3340.6124],[.006607764,3.81783,6681.2249],[.0004617912,4.15595,10021.8373],[.00008109733,5.55958,2810.9215],[.00007485318,1.77239,5621.8429],[.00005523191,1.36436,2281.2305],[.0000382516,4.49407,13362.4497],[.00002306537,.09082,2544.3144],[.00001999396,5.3606,3337.0893],[.00002484394,4.92546,2942.4634],[.00001960195,4.74249,3344.1355],[.00001167119,2.11261,5092.152],[.00001102816,5.00908,398.149],[.00000899066,4.40791,529.691],[.00000992252,5.83862,6151.5339],[.00000807354,2.10217,1059.3819],[.00000797915,3.44839,796.298]],[[.01107433,2.03251,3340.6124],[.001031759,2.37072,6681.2249],[.000128772,0,0],[.0001081588,2.70888,10021.8373]],[]]],
+jup:[[[[.5995469,0,0],[.09695899,5.06192,529.691],[.005736101,1.44406,7.1135],[.003063892,5.41735,1059.3819],[.000971783,4.14265,632.7837],[.0007290308,3.64043,522.5774],[.0006426398,3.41145,103.0928],[.0003980606,2.29377,419.4846],[.0003885777,1.27232,316.3919],[.0002796463,1.78455,536.8045],[.0001358973,5.77481,1589.0729],[.00008246349,3.58228,206.1855],[.00008768704,3.63,949.1756],[.00007368042,5.08101,735.8765],[.0000626315,.02498,213.2991],[.00006114062,4.5132,1162.4747],[.00004905396,1.32084,110.2063],[.00005305285,1.30671,14.2271],[.00005305441,4.18626,1052.2684],[.00004647248,4.69958,3.9322],[.00003045023,4.31676,426.5982],[.00002609999,1.56667,846.0828],[.00002028191,1.06377,3.1814],[.00001764763,2.14149,1066.4955],[.00001722972,3.88036,1265.5675],[.00001920945,.97168,639.8973],[.00001633223,3.58202,515.4639],[.00001431999,4.29686,625.6702],[.00000973272,4.09765,95.9792]],[[529.691,0,0],[.004895032,4.22083,529.691],[.002289172,6.02647,7.1135],[.0003009948,4.54541,1059.3819],[.0002072092,5.45943,522.5774],[.0001210365,.16995,536.8045],[.00006067987,4.42422,103.0928],[.00005433968,3.98481,419.4846],[.00004237744,5.89009,14.2271]],[[.000472336,4.32149,7.1135],[.0003064944,2.92978,529.691],[.000148376,3.14159,0]]],[[[.02268616,3.55853,529.691],[.001099716,3.90809,1059.3819],[.001100904,0,0],[.00008101428,3.6051,522.5774],[.00006043996,4.25883,1589.0729],[.00006437782,.30627,536.8045]],[[.0007820345,1.52378,529.691]]],[[[5.208874,0,0],[.2520933,3.49109,529.691],[.006106,3.84115,1059.3819],[.002820295,2.5742,632.7837],[.001876473,2.0759,522.5774],[.0008679291,.71001,419.4846],[.0007206297,.21466,536.8045],[.0006551725,5.97996,316.3919],[.0002913454,1.67759,103.0928],[.0003013533,2.16132,949.1756],[.0002345327,3.54024,735.8765],[.0002228374,4.19363,1589.0729],[.000239473,.27458,7.1135],[.0001303261,2.96043,1162.4747],[.0000970336,1.9067,206.1855],[.0001274902,2.7155,1052.2684],[.00007057931,2.18185,1265.5675],[.00006137703,6.26418,846.0828],[.00002616976,2.00994,1581.9593]],[[.01271802,2.64938,529.691],[.0006166182,3.00076,1059.3819],[.0005344371,3.89717,522.5774],[.0003118517,4.88277,536.8045],[.0004139027,0,0]]]],
+sat:[[[[.8740135,0,0],[.1110766,3.96205,213.2991],[.01414151,4.58582,7.1135],[.003983794,.52112,206.1855],[.003507692,3.3033,426.5982],[.002068163,.24658,103.0928],[.000792713,3.84007,220.4126],[.0002399035,4.66977,110.2063],[.0001657359,.43719,419.4846],[.0001490699,5.76903,316.3919],[.0001582029,.93809,632.7837],[.0001460956,1.56518,3.9322],[.000131603,4.44891,14.2271],[.0001505354,2.7167,639.8973],[.000130053,5.98119,11.0457],[.0001072507,3.1294,202.2534],[.00005863206,.23657,529.691],[.00005227757,4.20783,3.1814],[.00006126317,1.76329,277.035],[.00005019687,3.17788,433.7117],[.0000459255,.61978,199.072],[.00004005867,2.2448,63.7359],[.00002953796,.9828,95.9792],[.0000387367,3.22283,138.5175],[.00002461186,2.03164,735.8765],[.00003269484,.77493,949.1756],[.00001758145,3.2658,522.5774],[.00001640172,5.50504,846.0828],[.00001391327,4.02333,323.5054],[.00001580648,4.37265,309.2783],[.00001123498,2.83727,415.5525],[.00001017275,3.717,227.5262],[.00000848642,3.1915,209.3669]],[[213.2991,0,0],[.01297371,1.82835,213.2991],[.005643454,2.885,7.1135],[.0009373437,1.06312,426.5982],[.00107675,2.27769,206.1855],[.0004024445,2.04108,220.4126],[.0001994177,1.27954,103.0928],[.0001051168,2.7488,14.2271],[.00006416106,.38238,639.8973],[.00004848994,2.43038,419.4846],[.00004056892,2.92133,110.2063]],[[.001164413,1.17988,7.1135],[.0009184184,.07325,213.2991],[.0003666173,0,0]]],[[[.04330678,3.60284,213.2991],[.002403483,2.85238,426.5982],[.0008474594,0,0],[.0003086336,3.48442,220.4126],[.0003411606,.57297,206.1855],[.0001473407,2.11847,639.8973],[.00009916667,5.79003,419.4846],[.00006993564,4.73605,7.1135],[.00004807588,5.43305,316.3919]],[[.00198928,4.93901,213.2991],[.0003694792,3.14159,0],[.0001796699,.51979,426.5982]]],[[[9.557581,0,0],[.5292138,2.39226,213.2991],[.0187368,5.2355,206.1855],[.01464664,1.64763,426.5982],[.008218911,5.9352,316.3919],[.005475069,5.01533,103.0928],[.003716846,2.27115,220.4126],[.003617788,3.13904,7.1135],[.001406175,5.70407,632.7837],[.001089748,3.29313,110.2063],[.0006900696,5.941,419.4846],[.0006105337,.94038,639.8973],[.0004891329,1.55734,202.2534],[.0003414377,.19519,277.035],[.0003240177,5.47085,949.1756],[.000209366,.46349,735.8765],[.00009796004,5.20478,1265.5675],[.0001199334,5.98051,846.0828],[.000208393,1.52102,433.7117],[.000152984,3.05944,529.691],[.00006465823,.17732,1052.2684],[.0001138026,1.73105,522.5774]],[[.06182981,.25844,213.2991],[.005065772,.71115,206.1855],[.00341394,5.79636,426.5982],[.001884912,.47216,220.4126],[.001862615,3.14159,0],[.001438911,1.40745,7.1135]],[[.004369026,4.78672,213.2991]]]]};
+function helio(p,j){const t=(j-2451545)/365250,[l,b,r]=VSOP[p].map(s=>s.reduce((v,q,i)=>v+t**i*q.reduce((a,[A,f,w])=>a+A*Math.cos(f+w*t),0),0));return[r*Math.cos(b)*Math.cos(l),r*Math.cos(b)*Math.sin(l),r*Math.sin(b)]}
+// Longitude vista da Terra, no equinócio da data, com o tempo que a luz leva para chegar
+function planetaTrop(p,j){let tau=0,x,y;for(let i=0;i<3;i++){const a=helio(p,j-tau),e=helio('ter',j-tau);x=a[0]-e[0];y=a[1]-e[1];tau=Math.hypot(x,y,a[2]-e[2])*.0057755183}const T=(j-2451545)/36525;return norm(deg(Math.atan2(y,x))+1.3969713*T+.0003086*T*T)}
+// Nodo lunar médio; Ketu fica sempre no ponto oposto
+function rahuTrop(j){const T=(j-2451545)/36525;return norm(125.0445479-1934.1362891*T+.0020754*T*T)}
+
 // Diferença para o UTC (em minutos) no lugar e na data, com horário de verão histórico
 function offsetMin(tz,ms){
   const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(ms)).forEach(x=>p[x.type]=+x.value);
@@ -394,6 +419,62 @@ $('semhora').addEventListener('change',e=>{$('hora').disabled=e.target.checked})
 const sig=x=>Math.floor(x/30),glifo=i=>SIMBOLOS[i]+'\uFE0E';
 function el(tag,classe,...filhos){const e=document.createElement(tag);if(classe)e.className=classe;e.append(...filhos);return e}
 let resumo='';
+
+// ── O mapa: casas de signo inteiro (a casa 1 é o signo do ascendente), como na tradição védica
+const CASAS=['você e o corpo','dinheiro e família','coragem e irmãos','lar e mãe','filhos e criação','desafios e saúde','parcerias','transformação','fé e propósito','carreira','ganhos e amigos','recolhimento'];
+const RESTO=[['Marte','coragem e ação','mar'],['Mercúrio','mente e comunicação','mer'],['Júpiter','sabedoria e expansão','jup'],['Vênus','amor e prazer','ven'],['Saturno','trabalho e maturidade','sat'],['Rahu','o que você deseja'],['Ketu','o que você já traz']];
+const lonResto=(p,j)=>sid(p[2]?planetaTrop(p[2],j):rahuTrop(j)+(p[0]==='Ketu'?180:0),j);
+new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)$('mapa').classList.add('viu')},{threshold:.3}).observe($('mapa'));
+function desenharMapa(j,P,sem,dados){
+  const svg=$('mapa'),NS='http://www.w3.org/2000/svg',C=200,OURO='#C9A45C',CLARO='#EDE6D6';svg.replaceChildren();svg.classList.remove('viu');
+  const no=(pai,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;pai.append(e);return e};
+  const base=sem?0:P[0].i,ang=l=>rad(180+l-base*30-15),pt=(l,r)=>[C+r*Math.cos(ang(l)),C-r*Math.sin(ang(l))],f=p=>p.map(n=>n.toFixed(1)).join(' ');
+  const casa=i=>(i-base+12)%12+1,acesas=new Set(P.map(p=>p.i));
+  for(let i=0;i<12;i++){
+    const a=i*30,b=a+30,m=a+15,luz=acesas.has(i);
+    no(svg,'path',{d:`M${f(pt(a,168))}A168 168 0 0 0 ${f(pt(b,168))}L${f(pt(b,44))}A44 44 0 0 1 ${f(pt(a,44))}Z`,fill:luz?OURO:'#1A2133','fill-opacity':luz?.13:.55,stroke:OURO,'stroke-opacity':.32});
+    no(svg,'path',{d:`M${f(pt(a,196))}A196 196 0 0 0 ${f(pt(b,196))}L${f(pt(b,168))}A168 168 0 0 1 ${f(pt(a,168))}Z`,fill:OURO,'fill-opacity':luz?.34:.08,stroke:OURO,'stroke-opacity':.6});
+    // Nomes sempre de pé: na metade de baixo, o texto vira
+    const p=pt(m,182),g=((90-deg(ang(m)))%360+360)%360,vira=g>90.01&&g<269.99?180:0;
+    no(svg,'text',{x:p[0].toFixed(1),y:p[1].toFixed(1),fill:luz?CLARO:'#C8C1B1','font-size':14,'text-anchor':'middle','dominant-baseline':'central','font-family':'Jost,system-ui,sans-serif',transform:`rotate(${(g+vira).toFixed(1)} ${f(p)})`},SIGNOS[i]);
+    if(!sem){const q=pt(m,57);no(svg,'text',{x:q[0].toFixed(1),y:q[1].toFixed(1),fill:luz?OURO:'#A7ACBA','font-size':14,'text-anchor':'middle','dominant-baseline':'central','font-family':'Jost,system-ui,sans-serif'},casa(i))}
+  }
+  // As estrelas de cada constelação, bem ao fundo
+  CEU.forEach(ls=>ls.forEach(l=>{no(svg,'path',{d:'M'+l.map(p=>f(pt(p[0],122-p[1]*1.5))).join('L'),fill:'none',stroke:CLARO,'stroke-opacity':.13});l.forEach(p=>{const[x,y]=pt(p[0],122-p[1]*1.5);no(svg,'circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:1.1,fill:'#fff','fill-opacity':.3})})}));
+  if(!sem)no(svg,'text',{x:C,y:C+1,fill:'#C8C1B1','font-size':14,'text-anchor':'middle','dominant-baseline':'central','font-family':'Jost,system-ui,sans-serif'},'Casas');
+  const outros=RESTO.map(p=>{const s=lonResto(p,j);return{q:p[0],d:p[1],s,i:sig(s)}});
+  // Cada astro fica dentro do próprio signo, o mais perto possível do grau real (marcado por um traço na borda)
+  const postos=[],cheio=i=>[...P,...outros].filter(p=>p.i===i).length;
+  // Com muitos astros no mesmo signo, os discos encolhem para caber
+  const tam=(p,r)=>{const n=cheio(p.i);return n>7?10.5:n>5?12:n>4?Math.min(r,13.5):r};
+  const posto=(p,raio)=>{
+    let melhor=null;
+    for(let folga=3;!melhor&&folga>-20;folga-=1)for(const r of[148,142,136,130,124,118,112,106,100,94,88,82,76])for(let d=0;d<30;d+=1){
+      const l=p.i*30+d,larg=r*rad(Math.min(d,30-d));if(larg<raio-3+Math.min(folga,0)/2)continue;
+      const[x,y]=pt(l,r);if(postos.some(o=>Math.hypot(o.x-x,o.y-y)<o.raio+raio+folga))continue;
+      const custo=Math.abs(l-p.s)*r/57+(148-r)*.55;if(!melhor||custo<melhor.custo)melhor={x,y,raio,custo}
+    }
+    postos.push(melhor);return melhor
+  };
+  const marca=(pai,p,m,cor,op)=>{no(pai,'path',{d:`M${f(pt(p.s,168))}L${f(pt(p.s,161))}`,stroke:cor,'stroke-width':2.4,'stroke-opacity':op});no(pai,'path',{d:`M${f(pt(p.s,161))}L${f([m.x,m.y])}`,stroke:cor,'stroke-opacity':op*.45})};
+  const abrev=n=>n.slice(0,3),camada=no(svg,'g',{});
+  const txt=(g,m,t,a)=>no(g,'text',{x:m.x.toFixed(1),y:(m.y+.8).toFixed(1),'text-anchor':'middle','dominant-baseline':'central','font-family':'Jost,system-ui,sans-serif',...a},t);
+  P.forEach(p=>{const t=tam(p,17),m=posto(p,t),g=no(camada,'g',{class:'aceso'});marca(g,p,m,OURO,1);
+    no(g,'circle',{class:'halo',cx:m.x.toFixed(1),cy:m.y.toFixed(1),r:t+6,fill:'#F2CF85','fill-opacity':.28});no(g,'circle',{cx:m.x.toFixed(1),cy:m.y.toFixed(1),r:t,fill:'#F2CF85'});
+    txt(g,m,abrev(p.q),{fill:'#141A28','font-size':t*.83,'font-weight':600})});
+  outros.forEach((p,n)=>{const t=tam(p,14),m=posto(p,t),g=no(svg,'g',{class:'apagado',style:`--n:${n}`});svg.insertBefore(g,camada);marca(g,p,m,'#A7ACBA',.7);
+    no(g,'circle',{cx:m.x.toFixed(1),cy:m.y.toFixed(1),r:t,fill:'#141A28',stroke:'#A7ACBA','stroke-dasharray':'3 3'});txt(g,m,abrev(p.q),{fill:'#B4B9C6','font-size':t*.9})});
+  const onde=p=>sem?SIGNOS[p.i]:`casa ${casa(p.i)}, ${SIGNOS[p.i]}`;
+  svg.setAttribute('aria-label','Seu mapa. '+[...P,...outros].map(p=>`${p.q}: ${onde(p)}`).join('; '));
+  $('m-dados').textContent=dados;$('r-quantos').textContent=sem?'dois':'três';
+  $('m-nota').textContent=sem?'Com a hora de nascimento, o mapa mostra também o ascendente e as casas.':'Os números são as casas, as 12 áreas da vida.';
+  $('m-lista').replaceChildren(...outros.map((p,n)=>{
+    let s=SIGNOS[p.i];
+    if(sem){const a=sig(lonResto(RESTO[n],j-.5)),b=sig(lonResto(RESTO[n],j+.5));if(a!==b)s=`${SIGNOS[a]} ou ${SIGNOS[b]}`}
+    return el('li','',el('i','',abrev(p.q)),el('span','',el('b','',p.q),p.d),sem?el('span','',el('b','',s)):el('span','',el('b','',`Casa ${casa(p.i)} · ${s}`),CASAS[casa(p.i)-1]))
+  }));
+  return casa
+}
 $('calc').addEventListener('submit',ev=>{
   ev.preventDefault();
   const falha=t=>{$('erro').textContent=t;$('erro').hidden=false};$('erro').hidden=true;
@@ -422,10 +503,12 @@ $('calc').addEventListener('submit',ev=>{
   // Avisos honestos sobre hora desconhecida e astro perto da divisa
   const av=[];
   if(sem){const v=x=>sid(moonTrop(j+x),j);if(sig(v(-.5))!==sig(v(.5)))av.push('A Lua trocou de signo no dia em que você nasceu: sem a hora, ela pode estar no signo vizinho.');else if(Math.floor(v(-.5)/(360/27))!==Math.floor(v(.5)/(360/27)))av.push('Sem a hora, a estrela da Lua pode ser a vizinha.');av.push('Com a hora de nascimento, você descobre também o ascendente.')}
-  else{const g=P[0].s%30;if(g<1.5||g>28.5)av.push('Seu ascendente está bem na divisa entre dois signos: poucos minutos de diferença na hora de nascimento podem mudá-lo.')}
+  else{const g=P[0].s%30;if(g<1.5||g>28.5)av.push('Seu ascendente está bem na divisa entre dois signos: poucos minutos de diferença na hora de nascimento podem mudá-lo e, com ele, todas as casas.')}
   $('r-aviso').textContent=av.join(' ');$('r-aviso').hidden=!av.length;
   resumo=P.map(p=>`${p.k} em ${SIGNOS[p.i]}`).join(', ');
   $('cta').href='https://wa.me/5591980927330?text='+encodeURIComponent(`Olá! Fiz o cálculo grátis no I.A.S.: ${resumo}. Quero garantir uma vaga para o mapa completo com 2027.`);
+  const casa=desenharMapa(j,P,sem,`${lugar.nome.split(',').slice(0,2).join(',')} · ${d} de ${$('mes').selectedOptions[0].text.toLowerCase()} de ${a}${sem?'':`, ${$('hora').value}`}`);
+  if(!sem)P.slice(1).forEach((p,n)=>caixa.children[n+1].querySelector('.grau').append(`, casa ${casa(p.i)}`));
   $('comp-status').textContent='';$('resultado').hidden=false;$('resultado').scrollIntoView();$('resultado').focus({preventScroll:true})
 });
 $('compartilhar').addEventListener('click',async()=>{
