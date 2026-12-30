@@ -1,0 +1,1 @@
+{"name":"ias-fase","version":"1.0.0","private":true,"scripts":{"start":"node servidor.js"},"dependencies":{"astronomy-engine":"2.1.19"},"engines":{"node":">=22"}}

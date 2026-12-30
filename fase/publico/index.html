@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Em que fase você está?</title>
+<meta name="claude:search" content="Aplicação do Instituto de Astrologia Sideral que calcula o período planetário (Vimśottarī daśā) pela data, hora e cidade de nascimento. Mostra de graça a fase atual e até quando vai; a leitura paga, em demonstração, traz a subfase, as áreas do mapa ativadas, os desafios e a linha da vida. Visual azul-noite com dourado e um mostrador circular. Calculadora de daśā, mapa védico.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A astrologia védica divide a vida em nove fases, com data para começar e para acabar. Veja qual está no comando agora.">
+<meta property="og:title" content="Em que fase você está?"><meta property="og:description" content="Nove planetas, nove fases, com data para começar e para acabar. Veja qual está no comando agora."><meta property="og:type" content="website"><meta property="og:url" content="https://fase.institutoias.com/"><meta property="og:image" content="https://fase.institutoias.com/og-ias.jpg"><meta name="theme-color" content="#141A28">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--n:#141A28;--f:#0F1420;--s:#1A2133;--d:#C9A45C;--dc:#E2C27E;--m:#EDE6D6;--ms:#C8C1B1;--l:rgba(201,164,92,.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--n);color:var(--m);font:400 17px/1.55 Jost,'Trebuchet MS',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px;color:var(--dc)}
+p{margin:0;max-width:64ch}.it{font:italic 500 23px/1.35 'Cormorant Garamond',Georgia,serif;color:var(--dc)}
+small,.peq{font-size:14px;color:var(--ms)}
+.b{padding:clamp(30px,5vw,60px) max(5vw,16px)}.b>*{max-width:1080px;margin-inline:auto}.f{background:var(--f)}
+.g{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:center}
+.t>*+*{margin-top:14px}
+:focus-visible{outline:2px solid var(--dc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;gap:12px;align-items:center;padding:16px max(5vw,16px);border-bottom:1px solid var(--l)}
+header svg{width:42px;flex:none}header b{font:600 18px Cinzel,Georgia,serif;letter-spacing:.14em;display:block}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}form .w{grid-column:1/-1}
+label{display:block;font-size:15px;color:var(--ms)}
+input{width:100%;height:50px;margin-top:4px;padding:0 12px;background:var(--s);color:var(--m);border:1px solid rgba(201,164,92,.5);border-radius:2px;font:400 17px Jost,sans-serif}
+button,.bt{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:8px 20px;border:0;border-radius:2px;background:var(--d);color:var(--n);font:500 18px Jost,sans-serif;cursor:pointer;text-decoration:none}
+button:hover,.bt:hover{background:var(--dc)}
+.cp{position:relative}.cp>input{padding-right:46px}.cp span{position:absolute;right:0;bottom:0;width:44px;height:50px;display:grid;place-items:center;overflow:hidden}.cp span svg{width:22px}
+.cp span input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.cp span input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}.cp span:focus-within{outline:2px solid var(--dc)}
+@media(max-width:400px){form{gap:12px 10px}.cp>input{padding:0 38px 0 10px}.cp span{width:38px}}
+.cid{position:relative}#lista{position:absolute;z-index:5;inset:100% 0 auto;background:var(--s);border:1px solid var(--d);margin:0;padding:0;list-style:none;max-height:264px;overflow:auto}
+#lista li{padding:11px 12px;cursor:pointer}#lista li[aria-selected=true],#lista li:hover{background:var(--d);color:var(--n)}
+.lk{background:none;color:var(--dc);text-decoration:underline;width:auto;min-height:44px;padding:0;font-size:17px}.lk:hover{background:none;color:var(--m)}
+#erro{color:#ffc9b5}#erro:empty{display:none}
+</style>
+<header>
+<svg viewBox="0 0 400 400" fill="none" stroke="#EDE6D6" stroke-width="6" aria-hidden="true"><rect x="14" y="14" width="372" height="372" stroke="#C9A45C"/><rect x="44" y="44" width="312" height="312"/><path d="M44 44L356 356M356 44L44 356M200 44L356 200L200 356L44 200Z"/><circle cx="200" cy="200" r="110" stroke="#C9A45C"/></svg>
+<div><b>I·A·S</b><small>Instituto de Astrologia Sideral</small></div></header>
+
+<main>
+<section class="b"><div class="g">
+<div class="t"><h1>Em que fase você está?</h1>
+<p>A astrologia védica divide a vida em períodos, cada um regido por um planeta. Veja qual está no comando agora e até quando.</p>
+<form id="fm" autocomplete="off">
+<div><label for="data">Data de nascimento</label><div class="cp"><input id="data" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required><span><svg viewBox="0 0 24 24" fill="none" stroke="#E2C27E" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><input id="data-roda" type="date" min="1900-01-01" tabindex="-1" aria-label="Escolher a data no calendário"></span></div></div>
+<div><label for="hora">Hora</label><div class="cp"><input id="hora" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" required><span><svg viewBox="0 0 24 24" fill="none" stroke="#E2C27E" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><input id="hora-roda" type="time" tabindex="-1" aria-label="Escolher a hora no relógio"></span></div></div>
+<label class="w cid">Cidade<input id="cidade" type="text" role="combobox" aria-expanded="false" aria-controls="lista" placeholder="Comece a digitar" required><ul id="lista" role="listbox" hidden></ul></label>
+<p id="erro" class="w" role="alert"></p>
+<button class="w">Ver a minha fase</button></form>
+<p class="peq">Saber em que fase você está não custa nada.<span class="venda"> A leitura completa é opcional e custa R$ 19.</span> Use a hora da certidão. Seus dados servem só para o cálculo.</p><button id="exemplo" type="button" class="lk">Ver um exemplo de leitura</button></div>
+<div id="dial"></div></div></section>
+
+<style>
+#dial svg{display:block;width:100%;max-width:460px;margin:auto}
+.bar{height:12px;background:var(--s);border:1px solid var(--l)}.bar i{display:block;height:100%;background:var(--d)}
+.pt{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--ms)}
+#mapa svg{display:block;width:100%;max-width:430px;margin:auto}
+dl{margin:0;display:grid;gap:18px}dt{color:var(--dc);font:500 19px/1.25 Cinzel,Georgia,serif}dd{margin:4px 0 0}
+.li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--l);align-items:baseline}
+.li b{font:500 18px Cinzel,Georgia,serif}.li span:last-child{font-size:15px;color:var(--ms);text-align:right}
+.li.ag{background:var(--d);color:var(--n);padding-inline:12px;margin-inline:-12px}.li.ag span:last-child{color:var(--n)}.li.ja{opacity:.62}
+@media(max-width:560px){.li{grid-template-columns:minmax(0,1fr) auto}.li .ds{grid-column:1/-1;grid-row:2}}
+</style>
+<div id="res" tabindex="-1" style="outline:0" hidden>
+<section class="b f"><div class="t"><p id="ex" class="peq"></p><h2 id="fT"></h2><p id="fI" class="it"></p>
+<div class="bar"><i id="fB"></i></div><div class="pt"><span id="fA"></span><span id="fZ"></span></div>
+</div></section>
+
+<style>
+[hidden]{display:none!important}
+#cx{border:1px solid var(--d);padding:clamp(20px,4vw,40px);background:var(--s)}
+#cx ul{margin:0;padding-left:20px}#cx li{margin:6px 0}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.pr s{color:var(--ms);font-size:22px}.pr b{font:600 clamp(40px,7vw,56px)/1.1 Cinzel,Georgia,serif;color:var(--dc)}
+.dz{color:var(--ms);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="b" id="trava" hidden><div id="logo" class="t" hidden><h2>A leitura completa abre em breve</h2><p>Ela vai mostrar o que a sua fase pede, as áreas do mapa que estão ativadas, o desafio, a subfase e as próximas viradas, com datas.</p><a class="bt" href="https://wa.me/5591980927330?text=Ol%C3%A1!%20Vi%20a%20minha%20fase%20e%20quero%20ser%20avisado%20quando%20a%20leitura%20completa%20abrir." target="_blank" rel="noopener">Quero ser avisado no WhatsApp</a></div><div id="cx" class="g"><div class="t"><h2>Agora, a sua leitura</h2>
+<ul><li>O que esta fase pede de você</li><li>As áreas do seu mapa que estão ativadas</li><li>A subfase atual e até quando vai</li><li>O desafio e o que ajuda</li><li>As próximas viradas, com datas</li></ul></div>
+<div class="t"><p class="pr"><b>R$ 19</b><span>pagamento único</span></p><button id="pagar" type="button">Liberar a minha leitura</button><p id="aviso" class="peq"></p><div id="caixa"></div><p id="pgM" role="status"></p></div></div></section>
+
+<div id="pago" tabindex="-1" style="outline:0">
+<section class="b f" id="salvar" hidden><div class="t"><h3>Guarde o link da sua leitura</h3><p>Ele abre a leitura de novo quando você quiser, em qualquer aparelho.</p><input id="link" readonly aria-label="Link da leitura"><button id="copiar" type="button">Copiar o link</button></div></section>
+<section class="b"><div class="t"><h2 id="pT"></h2><p id="fP"></p></div></section>
+
+<section class="b"><div class="g"><div id="mapa"></div><div class="t"><h2>O que está ativado no seu mapa</h2><dl id="cs"></dl></div></div></section>
+
+<section class="b f"><div class="t"><h2 id="sT"></h2><p id="sP"></p><div class="bar"><i id="sB"></i></div><div class="pt"><span id="sA"></span><span id="sZ"></span></div></div>
+<div class="g" style="margin-top:36px;align-items:start"><div class="t"><h3>O desafio</h3><p id="dF"></p><p id="dS"></p></div><div class="t"><h3>O que ajuda</h3><p id="aF"></p><p id="aS"></p></div></div></section>
+
+<section class="b"><div class="g" style="align-items:start"><div><h2 style="margin-bottom:18px">Próximas viradas</h2><div id="px"></div></div>
+<div><h2 style="margin-bottom:18px">A linha da sua vida</h2><div id="vd"></div></div></div></section>
+</div></div>
+
+<section class="b f" id="oferta" hidden><div class="g"><div class="t"><h2>Você viu a fase. Falta ver o mapa inteiro.</h2><p>Luis Nascimento e Krsna Kathamrta Dasa gravam a interpretação do seu mapa completo, comentada ponto a ponto.</p></div>
+<div class="t"><p class="it">Promoção de lançamento do Instituto, por tempo limitado</p><p class="pr"><s aria-label="Preço normal: 397 reais">R$ 397</s><b aria-label="Preço de lançamento: 197 reais">R$ 197</b></p>
+<a class="bt" href="https://wa.me/5591980927330?text=Ol%C3%A1!%20Vi%20a%20minha%20fase%20e%20quero%20o%20mapa%20completo%20na%20promo%C3%A7%C3%A3o%20de%20lan%C3%A7amento%2C%20por%20R%24%20197." target="_blank" rel="noopener">Quero o meu mapa completo</a>
+<a class="dz" href="https://wa.me/5591980927330?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20mapa%20completo." target="_blank" rel="noopener">Tenho uma dúvida: +55 91 98092-7330</a></div></div></section>
+
+<style>
+.eq h3{color:var(--m)}.eq p+p{margin-top:8px}
+details{border-top:1px solid var(--l)}details:last-child{border-bottom:1px solid var(--l)}
+summary{cursor:pointer;padding:15px 34px 15px 0;font:500 18px/1.35 Jost,sans-serif;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:24px;color:var(--d)}details[open] summary::after{content:"–"}details p{padding:0 0 18px;color:var(--ms)}
+</style>
+<section class="b f"><div class="t"><h2>Quem está por trás</h2><p>O Instituto trabalha com o zodíaco sideral, o das estrelas, na tradição da astrologia védica.</p></div>
+<div class="g eq" style="align-items:start;margin-top:28px"><div><h3>Luis Nascimento</h3><p class="peq">Diretor Técnico e astrólogo</p><p>Estuda ciências védicas há uma década e é astrólogo profissional há seis anos. Formado em Economia pela USP.</p></div>
+<div><h3>Krsna Kathamrta Dasa</h3><p class="peq">Diretor de Ensino e Tradição</p><p>Astrólogo védico e terapeuta ayurvédico, com mais de 27 anos de prática. Foi monge Hare Krishna.</p></div></div></section>
+
+<section class="b"><div><h2 style="margin-bottom:22px">Antes de decidir</h2>
+<details class="venda"><summary>É um astrólogo que faz a minha leitura?</summary><p>Não. O cálculo e a montagem são feitos por software, a partir de um guia de interpretação. Por isso custa R$ 19 e abre na hora. A interpretação feita pelos astrólogos é o mapa completo.</p></details>
+<details><summary>Preciso saber a hora em que nasci?</summary><p>Sim. A hora muda o ascendente e desloca as datas das fases. Ela costuma estar na certidão de nascimento. Se você não souber, melhor não comprar esta leitura.</p></details>
+<details><summary>Isso é previsão do futuro?</summary><p>Não. As datas das fases são cálculo. O que elas pedem é interpretação, para você pensar no momento que vive. A decisão continua sendo sua.</p></details>
+<details><summary>E se o meu signo der diferente?</summary><p>É provável. O zodíaco das estrelas e o do horóscopo de jornal estão separados por cerca de 24 graus. Os dois começaram juntos; só um continuou olhando para o céu.</p></details>
+<details class="venda"><summary>Paguei e fechei a página. E agora?</summary><p>Abra de novo no mesmo aparelho: a leitura volta sozinha assim que o pagamento é confirmado. Guarde também o link que aparece no topo dela. Se algo falhar, fale com a gente no WhatsApp: +55 91 98092-7330.</p></details>
+<details class="venda"><summary>Posso pedir o dinheiro de volta?</summary><p>Pode, em até 7 dias depois da compra, pelo mesmo WhatsApp.</p></details>
+<details><summary>O que vocês fazem com os meus dados?</summary><p>Data, hora e cidade servem para calcular a leitura e não entram em lista nenhuma. O pagamento é processado pelo Mercado Pago, e nós não vemos o número do seu cartão.</p></details>
+</div></section>
+
+<section class="b t"><h3>Como calculamos</h3><p id="ca" hidden></p>
+<p class="peq">Zodíaco sideral, ayanāṁśa de Lahiri, casas de signo inteiro e Vimśottarī daśā com ano de 365,25 dias, sistema descrito no Bṛhat Parāśara Horā Śāstra. As datas são cálculo; os textos são interpretação, escritos a partir de um guia e combinados por software. Astrologia é uma linguagem de autoconhecimento e não substitui orientação médica, jurídica ou financeira.</p>
+<p class="it">A sua medida do céu</p></section>
+</main>
+
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i),demo=IAS.demo,mod=(x,n)=>((x%n)+n)%n;
+const CUR={So:'Sol',Lu:'Lua',Ma:'Mar',Me:'Mer',Ju:'Júp',Ve:'Vên',Sa:'Sat',Ra:'Rāh',Ke:'Ket'},CICLO=[['Ke',7],['Ve',20],['So',6],['Lu',10],['Ma',7],['Ra',18],['Ju',16],['Sa',19],['Me',17]],ANO=365.25*864e5;
+// Na demonstração tudo roda aqui; em produção a leitura vem do servidor, só depois do pagamento
+let local;const js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
+const motor=()=>local??=(async()=>{for(const u of['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js','calculo.js','textos.js','leitura.js'])await js(u);return criarLeitura(Ceu,PLANETAS,CASAS)})();
+async function api(rota,corpo){if(demo){const L=await motor();return rota==='fase'?L.gratis(corpo):rota==='exemplo'?{gratis:L.gratis(L.EXEMPLO),completa:L.completa(L.EXEMPLO)}:{completa:L.completa(corpo)}}
+ const r=await fetch('api/'+rota,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo||{})}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.erro||'O servidor não respondeu. Tente de novo.');return j}
+// Sem as chaves do Mercado Pago no servidor, a página mostra só a fase
+if(!demo&&!IAS.chave){document.querySelectorAll('.venda').forEach(e=>e.remove());$('cx').hidden=$('exemplo').hidden=true;$('logo').hidden=false}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const tx=(i,s)=>$(i).textContent=s;tx('aviso',demo?'Protótipo: o pagamento é simulado, nada é cobrado.':'Pix ou cartão, pelo Mercado Pago. A leitura abre na hora.');
+let cidades=[],sel=null,ativo=-1,ops=[],estado={};
+const carga=fetch('cidades.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cidades=j.map(c=>({nome:c[0],uf:c[1],lat:c[2],lon:c[3],tz:c[4],cap:c[5],n:norm(c[0])}))}).catch(()=>tx('erro','A lista de cidades não carregou. Recarregue a página.'));
+const rot=c=>c.nome+', '+c.uf;
+function buscar(q){const [n,u]=norm(q).split(',').map(s=>s.trim());return cidades.filter(c=>c.n.includes(n)&&(!u||norm(c.uf).startsWith(u))).sort((a,b)=>(b.n===n)-(a.n===n)||b.n.startsWith(n)-a.n.startsWith(n)||b.cap-a.cap||a.n.localeCompare(b.n)).slice(0,8)}
+function lista(){const l=$('lista');l.replaceChildren(...ops.map((c,i)=>{const e=document.createElement('li');e.id='op'+i;e.role='option';e.ariaSelected=String(i===ativo);e.textContent=rot(c);e.addEventListener('pointerdown',v=>{v.preventDefault();escolher(c)});return e}));l.hidden=!ops.length;$('cidade').setAttribute('aria-expanded',String(!!ops.length));$('cidade').setAttribute('aria-activedescendant',ativo<0?'':'op'+ativo)}
+function escolher(c){sel=c;$('cidade').value=rot(c);ops=[];ativo=-1;lista()}
+$('cidade').addEventListener('input',e=>{sel=null;ativo=-1;ops=e.target.value.trim().length>1?buscar(e.target.value):[];lista()});
+$('cidade').addEventListener('keydown',e=>{if(!ops.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ativo=mod(ativo+(e.key==='ArrowDown'?1:-1),ops.length);lista()}else if(e.key==='Enter'){e.preventDefault();escolher(ops[Math.max(0,ativo)])}else if(e.key==='Escape'){ops=[];lista()}});
+$('cidade').addEventListener('blur',()=>{ops=[];lista()});
+
+// Campos digitáveis: as barras e os dois-pontos entram sozinhos; o ícone abre o seletor do aparelho
+function mascara(v,tam,sep,apaga){const g=[''];let i=0;const u=tam.length-1;for(const c of v){if(/\d/.test(c)){if(g[i].length>=tam[i]){if(i===u)break;g[++i]=''}g[i]+=c}else if(g[i]&&i<u){g[i]=g[i].padStart(tam[i],'0');g[++i]=''}}return g.join(sep)+(!apaga&&i<u&&g[i].length===tam[i]?sep:'')}
+const isoData=v=>{const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(v);if(!m)return'';const x=new Date(Date.UTC(+m[3],m[2]-1,+m[1]));return+m[3]>=1900&&x.getUTCDate()===+m[1]&&x.getUTCMonth()===m[2]-1?`${m[3]}-${m[2]}-${m[1]}`:''},brData=v=>v.split('-').reverse().join('/');
+const horaOk=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:'';
+for(const[id,tam,sep,de,para]of[['data',[2,2,4],'/',isoData,brData],['hora',[2,2],':',horaOk,x=>x]]){const c=$(id),w=$(id+'-roda');
+ c.addEventListener('input',e=>{const ap=/^delete/.test(e.inputType||'');if(c.selectionStart===c.value.length)c.value=mascara(c.value,tam,sep,ap);w.value=de(c.value)});
+ c.addEventListener('blur',()=>{c.value=mascara(c.value,tam,sep,true)});
+ w.addEventListener('input',()=>{if(w.value){c.value=para(w.value);guarda()}})}
+
+const pol=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)].map(x=>x.toFixed(1)).join(' ');
+function dial(fs,nasc,agora,at,nome,ate){const T=2*Math.PI,V=120*ANO;let s='';
+ for(let i=0;i<120;i++){const a=i/120*T,g=i%10===0;s+=`<path d="M${pol(190,a)}L${pol(g?178:184,a)}" stroke="#C9A45C" stroke-width="${g?1.6:.7}"/>`}
+ fs.forEach(f=>{const a=Math.max(0,f.ini-nasc)/V*T,b=Math.min(V,f.fim-nasc)/V*T;if(b-a<.002)return;const on=f===at,G=b-a>Math.PI?1:0;
+  s+=`<path d="M${pol(172,a)}A172 172 0 ${G} 1 ${pol(172,b)}L${pol(122,b)}A122 122 0 ${G} 0 ${pol(122,a)}Z" fill="${on?'#C9A45C':'#1A2133'}" stroke="#141A28" stroke-width="3"/>`;
+  if(b-a>.2){const m=(a+b)/2,[x,y]=pol(147,m).split(' ');s+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="14" font-family="Jost,sans-serif" fill="${on?'#141A28':'#EDE6D6'}">${CUR[f.g]}</text>`}});
+ if(at){const h=Math.min(1,(agora-nasc)/V)*T;s+=`<path d="M${pol(98,h)}L${pol(194,h)}" stroke="#EDE6D6" stroke-width="2.5"/><circle cx="${pol(98,h).split(' ')[0]}" cy="${pol(98,h).split(' ')[1]}" r="5" fill="#EDE6D6"/>`}
+ $('dial').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${at?`Mostrador da vida em 120 anos. Fase atual: ${nome}`:'As nove fases planetárias, num ciclo de 120 anos'}">${s}<text x="200" y="196" text-anchor="middle" fill="#EDE6D6" font-size="28" font-family="Cinzel,Georgia,serif">${at?nome:'Nove fases'}</text><text x="200" y="222" text-anchor="middle" fill="#C8C1B1" font-size="15" font-family="Jost,sans-serif">${at?'até '+ate:'qual é a sua?'}</text></svg>`}
+const POL=['150,0 225,75 150,150 75,75','0,0 150,0 75,75','0,0 75,75 0,150','0,150 75,75 150,150 75,225','0,150 75,225 0,300','0,300 75,225 150,300','150,300 75,225 150,150 225,225','150,300 225,225 300,300','300,300 225,225 300,150','300,150 225,225 150,150 225,75','300,150 225,75 300,0','300,0 225,75 150,0'];
+const CT=[[150,70],[75,24],[27,75],[75,146],[27,225],[75,272],[150,220],[225,272],[273,225],[225,146],[273,75],[225,24]];
+function mapa({la,asc,on,casas}){let s='';
+ for(let h=1;h<13;h++){const v=on[h],[x,y]=CT[h-1],q=Object.keys(CUR).filter(k=>casas[k]===h),c=v===2?'#141A28':'#EDE6D6',lat=[3,5,9,11].includes(h),n=lat?1:2,ls=[];for(let i=0;i<q.length;i+=n)ls.push(q.slice(i,i+n).map(k=>CUR[k]).join(' '));
+  const y0=y-ls.length*6;
+  s+=`<polygon points="${POL[h-1]}" fill="${v===2?'#C9A45C':v?'#4A4230':'#1A2133'}" stroke="#EDE6D6" stroke-width="1"/><text x="${x}" y="${y0+3}" text-anchor="middle" font-size="9.5" fill="${v===2?'#141A28':'#E2C27E'}">${(la+h-1)%12+1}</text>`+ls.map((t,i)=>`<text x="${x}" y="${y0+15+i*12}" text-anchor="middle" font-size="11" fill="${c}">${t}</text>`).join('')}
+ $('mapa').innerHTML=`<svg viewBox="-3 -3 306 306" font-family="Jost,sans-serif" role="img" aria-label="Mapa no estilo do norte da Índia, com as casas ativadas em destaque">${s}</svg><p class="peq" style="margin:12px auto 0;max-width:430px">Seu ascendente é ${asc}, no losango de cima. Em dourado, onde estão os planetas da fase e da subfase; em tom mais escuro, as casas que eles regem. Os números indicam os signos.</p>`}
+
+function neutro(){let t=0;dial(CICLO.map(([g,n])=>({g,ini:t,fim:t+=n*ANO})),0,0,null)}
+const larg=(i,v)=>$(i).style.width=v+'%';
+function verGratis(g,ex){$('res').hidden=$('ca').hidden=false;ex?neutro():dial(g.fases,g.nasc,g.agora,g.fases[g.i],g.nome,g.ate);
+ tx('ex',ex?'Exemplo de leitura completa, com dados fictícios':g.quem);tx('fT',ex?'Exemplo: '+g.titulo[0].toLowerCase()+g.titulo.slice(1):g.titulo);tx('fI',g.linha);larg('fB',g.pct);tx('fA',g.de);tx('fZ',g.a);tx('ca',g.calculo)}
+const lin=([b,d,f,cl])=>{const v=document.createElement('div');v.className='li '+cl;for(const[t,x,k]of[['b',b,''],['span',d,'ds'],['span',f,'']]){const e=document.createElement(t);e.textContent=x;e.className=k;v.append(e)}return v};
+function verCompleta(l){mapa(l);tx('pT',l.pede);tx('fP',l.texto);
+ $('cs').replaceChildren(...l.blocos.map(([a,b])=>{const v=document.createElement('div'),t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;v.append(t,d);return v}));
+ tx('sT',l.sub.titulo);tx('sP',l.sub.texto);larg('sB',l.sub.pct);tx('sA',l.sub.de);tx('sZ',l.sub.a);
+ tx('dF',l.desafio[0]);tx('dS',l.desafio[1]);tx('aF',l.ajuda[0]);tx('aS',l.ajuda[1]);
+ $('px').replaceChildren(...l.viradas.map(lin));$('vd').replaceChildren(...l.vida.map(lin))}
+
+const abre=m=>{$('trava').hidden=m!=='trava';$('pago').hidden=m==='trava';$('oferta').hidden=m!=='pago'};
+const vai=i=>{$(i).focus({preventScroll:true});$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const nasc=()=>({data:isoData($('data').value),hora:horaOk($('hora').value),c:sel&&{nome:sel.nome,uf:sel.uf,lat:sel.lat,lon:sel.lon,tz:sel.tz}});
+$('exemplo').addEventListener('click',async()=>{try{const e=await api('exemplo');fecha();estado={};verGratis(e.gratis,true);verCompleta(e.completa);abre('exemplo');guarda();vai('res')}catch(x){tx('erro','O exemplo não carregou. Tente de novo.')}});
+
+// Pagamento
+let brick,espera,vez=0;const guardado={ler(){try{return JSON.parse(localStorage.getItem('ias-fase'))}catch{return null}},por(v){try{localStorage.setItem('ias-fase',JSON.stringify(v))}catch{}}};
+function fecha(){vez++;clearTimeout(espera);brick?.unmount?.();brick=null;$('caixa').replaceChildren();tx('pgM','');$('pagar').hidden=false}
+async function liberar(l,link){fecha();verCompleta(l);abre('pago');estado.pago=1;guarda();$('salvar').hidden=!link;if(link)$('link').value=link;vai('pago')}
+async function conferir(p,n=0,v=vez){if(v!==vez)return;try{const r=await api('leitura',p);if(v!==vez)return;if(r.completa){verGratis(r.gratis);return liberar(r.completa,location.origin+location.pathname+'#l-'+p.id+'-'+p.chave)}
+  if(r.status==='rejected'||r.status==='cancelled'){fecha();return tx('pgM','O pagamento não foi aprovado e nada foi liberado. Você pode tentar de novo, com Pix ou outro cartão.')}}catch(x){if(n>4)tx('pgM','Ainda não conseguimos confirmar. Esta página continua tentando.')}
+ if(v===vez)espera=setTimeout(()=>conferir(p,n+1,v),n<60?4000:20000)}
+async function cobrar(){const v=++vez,quem=nasc(),num=crypto.randomUUID();$('pagar').hidden=true;tx('pgM','Abrindo o pagamento…');
+ try{if(!window.MercadoPago)await js('https://sdk.mercadopago.com/js/v2');if(v!==vez)return;const mp=new MercadoPago(IAS.chave,{locale:'pt-BR'}),d=document.createElement('div');d.id='brick';$('caixa').replaceChildren(d);
+  const b=await mp.bricks().create('payment','brick',{initialization:{amount:IAS.preco},customization:{paymentMethods:{bankTransfer:'all',creditCard:'all',maxInstallments:1},visual:{style:{theme:'dark'}}},callbacks:{
+   onReady:()=>tx('pgM',''),onError:()=>tx('pgM','Confira os dados do pagamento.'),
+   onSubmit:async({formData})=>{let p;try{p=await api('pagar',{nasc:quem,num,pagamento:formData})}catch(x){tx('pgM',x.message);throw x}
+    if(v!==vez)return;if(p.status==='rejected'){fecha();tx('pgM','O pagamento não foi aprovado. Você pode tentar de novo, com Pix ou outro cartão.');return}
+    guardado.por({id:p.id,chave:p.chave});setTimeout(()=>acompanhar(mp,p,v))}}});if(v===vez)brick=b;else b.unmount()}
+ catch(x){if(v===vez){fecha();tx('pgM','O pagamento não abriu. Confira a internet e tente de novo.')}}}
+async function acompanhar(mp,p,v){if(v!==vez)return;brick?.unmount?.();brick=null;const d=document.createElement('div');d.id='brick';$('caixa').replaceChildren(d);tx('pgM',p.status==='approved'?'Pagamento aprovado. Abrindo a leitura…':'Assim que o pagamento cair, a leitura abre aqui sozinha.');conferir(p,0,v);
+ if(p.status!=='approved'){const b=await mp.bricks().create('statusScreen','brick',{initialization:{paymentId:String(p.id)},customization:{visual:{style:{theme:'dark'}}},callbacks:{onReady(){},onError(){}}});if(v===vez)brick=b;else b.unmount()}}
+$('pagar').addEventListener('click',async()=>{if(!demo)return cobrar();const r=await api('leitura',nasc());liberar(r.completa)});
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);tx('copiar','Link copiado')}catch{$('link').select()}});
+$('fm').addEventListener('submit',async e=>{e.preventDefault();tx('erro','');await carga;
+ if(!sel){const q=norm($('cidade').value.split(',')[0].trim()),r=buscar($('cidade').value).filter(c=>c.n===q);if(r.length===1)escolher(r[0])}
+ if(!sel){tx('erro','Escolha a cidade na lista. Se ela não aparecer, use a cidade grande mais próxima.');$('cidade').focus();return}
+ const dt=isoData($('data').value),hr=horaOk($('hora').value);
+ if(!dt){tx('erro','Confira a data. Use dia, mês e ano com quatro números, como 15/08/1990.');$('data').focus();return}
+ if(!hr){tx('erro','Confira a hora. Use o formato de 24 horas, como 14:30.');$('hora').focus();return}
+ if(new Date(dt+'T'+hr)>new Date()){tx('erro','Essa data ainda não chegou. Confira o ano.');return}
+ try{const g=await api('fase',nasc());fecha();verGratis(g);estado={ok:1};abre('trava');guarda();vai('res')}catch(x){tx('erro','Não deu para calcular. Confira a data, a hora e a internet.')}});
+const guarda=()=>window.claude?.hot?.snapshot(()=>({d:$('data').value,h:$('hora').value,c:$('cidade').value,sel,ok:estado.ok,pago:estado.pago}));
+$('fm').addEventListener('input',guarda);
+const inicia=s=>{neutro();if(s?.d||s?.c){$('data').value=/^\d{4}-/.test(s.d||'')?brData(s.d):s.d||'';$('hora').value=s.h||'';$('data-roda').value=isoData($('data').value);$('hora-roda').value=horaOk($('hora').value);$('cidade').value=s.c||'';sel=s.sel;estado.ok=s.ok;if(s.ok&&sel)api('fase',nasc()).then(async g=>{verGratis(g);estado={ok:1,pago:demo&&s.pago};if(estado.pago)verCompleta((await api('leitura',nasc())).completa);abre(estado.pago?'pago':'trava')}).catch(()=>{})}
+ if(!demo){const m=/^#l-(\d+)-([\w-]+)$/.exec(location.hash),g=m?{id:m[1],chave:m[2]}:guardado.ler();if(g)conferir(g)}};
+window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
+}</script>
+</body></html>
