@@ -77,7 +77,7 @@ dl{margin:0;display:grid;gap:18px}dt{color:var(--dc);font:500 19px/1.25 Cinzel,G
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.pr s{color:var(--ms);font-size:22px}.pr b{font:600 clamp(40px,7vw,56px)/1.1 Cinzel,Georgia,serif;color:var(--dc)}
 .dz{color:var(--ms);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
 </style>
-<section class="b" id="trava" hidden><div id="logo" class="t" hidden><h2>A leitura completa abre em breve</h2><p>Ela vai mostrar o que a sua fase pede, as áreas do mapa que estão ativadas, o desafio, a subfase e as próximas viradas, com datas.</p><a class="bt" href="https://wa.me/5591980927330?text=Ol%C3%A1!%20Vi%20a%20minha%20fase%20e%20quero%20ser%20avisado%20quando%20a%20leitura%20completa%20abrir." target="_blank" rel="noopener">Quero ser avisado no WhatsApp</a></div><div id="cx" class="g"><div class="t"><h2>Agora, a sua leitura</h2>
+<section class="b" id="trava" hidden><div id="cx" class="g"><div class="t"><h2>Agora, a sua leitura</h2>
 <ul><li>O que esta fase pede de você</li><li>As áreas do seu mapa que estão ativadas</li><li>A subfase atual e até quando vai</li><li>O desafio e o que ajuda</li><li>As próximas viradas, com datas</li></ul></div>
 <div class="t"><p class="pr"><b>R$ 19</b><span>pagamento único</span></p><button id="pagar" type="button">Liberar a minha leitura</button><p id="aviso" class="peq"></p><div id="caixa"></div><p id="pgM" role="status"></p></div></div></section>
 
@@ -110,13 +110,13 @@ summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:24px;c
 <div><h3>Krsna Kathamrta Dasa</h3><p class="peq">Diretor de Ensino e Tradição</p><p>Astrólogo védico e terapeuta ayurvédico, com mais de 27 anos de prática. Foi monge Hare Krishna.</p></div></div></section>
 
 <section class="b"><div><h2 style="margin-bottom:22px">Antes de decidir</h2>
-<details class="venda"><summary>É um astrólogo que faz a minha leitura?</summary><p>Não. O cálculo e a montagem são feitos por software, a partir de um guia de interpretação. Por isso custa R$ 19 e abre na hora. A interpretação feita pelos astrólogos é o mapa completo.</p></details>
+<details class="venda"><summary>É um astrólogo que faz a minha leitura?</summary><p>Não. O cálculo e a montagem são feitos por software, a partir de um guia de interpretação. Por isso custa R$ 19 e abre assim que o pagamento é confirmado. A interpretação feita pelos astrólogos é o mapa completo.</p></details>
 <details><summary>Preciso saber a hora em que nasci?</summary><p>Sim. A hora muda o ascendente e desloca as datas das fases. Ela costuma estar na certidão de nascimento. Se você não souber, melhor não comprar esta leitura.</p></details>
 <details><summary>Isso é previsão do futuro?</summary><p>Não. As datas das fases são cálculo. O que elas pedem é interpretação, para você pensar no momento que vive. A decisão continua sendo sua.</p></details>
 <details><summary>E se o meu signo der diferente?</summary><p>É provável. O zodíaco das estrelas e o do horóscopo de jornal estão separados por cerca de 24 graus. Os dois começaram juntos; só um continuou olhando para o céu.</p></details>
 <details class="venda"><summary>Paguei e fechei a página. E agora?</summary><p>Abra de novo no mesmo aparelho: a leitura volta sozinha assim que o pagamento é confirmado. Guarde também o link que aparece no topo dela. Se algo falhar, fale com a gente no WhatsApp: +55 91 98092-7330.</p></details>
 <details class="venda"><summary>Posso pedir o dinheiro de volta?</summary><p>Pode, em até 7 dias depois da compra, pelo mesmo WhatsApp.</p></details>
-<details><summary>O que vocês fazem com os meus dados?</summary><p>Data, hora e cidade servem para calcular a leitura e não entram em lista nenhuma. O pagamento é processado pelo Mercado Pago, e nós não vemos o número do seu cartão.</p></details>
+<details><summary>O que vocês fazem com os meus dados?</summary><p>Data, hora e cidade servem para calcular a leitura e não entram em lista nenhuma. O pagamento é processado pelo InfinitePay, e nós não vemos o número do seu cartão.</p></details>
 </div></section>
 
 <section class="b t"><h3>Como calculamos</h3><p id="ca" hidden></p>
@@ -133,10 +133,8 @@ let local;const js=u=>new Promise((ok,no)=>{const e=document.createElement('scri
 const motor=()=>local??=(async()=>{for(const u of['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js','calculo.js','textos.js','leitura.js'])await js(u);return criarLeitura(Ceu,PLANETAS,CASAS)})();
 async function api(rota,corpo){if(demo){const L=await motor();return rota==='fase'?L.gratis(corpo):rota==='exemplo'?{gratis:L.gratis(L.EXEMPLO),completa:L.completa(L.EXEMPLO)}:{completa:L.completa(corpo)}}
  const r=await fetch('api/'+rota,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corpo||{})}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.erro||'O servidor não respondeu. Tente de novo.');return j}
-// Sem as chaves do Mercado Pago no servidor, a página mostra só a fase
-if(!demo&&!IAS.chave){document.querySelectorAll('.venda').forEach(e=>e.remove());$('cx').hidden=$('exemplo').hidden=true;$('logo').hidden=false}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const tx=(i,s)=>$(i).textContent=s;tx('aviso',demo?'Protótipo: o pagamento é simulado, nada é cobrado.':'Pix ou cartão, pelo Mercado Pago. A leitura abre na hora.');
+const tx=(i,s)=>$(i).textContent=s;tx('aviso',demo?'Protótipo: o pagamento é simulado, nada é cobrado.':'Pix ou cartão, pelo InfinitePay. A leitura abre assim que o pagamento é confirmado.');
 let cidades=[],sel=null,ativo=-1,ops=[],estado={};
 const carga=fetch('cidades.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cidades=j.map(c=>({nome:c[0],uf:c[1],lat:c[2],lon:c[3],tz:c[4],cap:c[5],n:norm(c[0])}))}).catch(()=>tx('erro','A lista de cidades não carregou. Recarregue a página.'));
 const rot=c=>c.nome+', '+c.uf;
@@ -189,22 +187,17 @@ const nasc=()=>({data:isoData($('data').value),hora:horaOk($('hora').value),c:se
 $('exemplo').addEventListener('click',async()=>{try{const e=await api('exemplo');fecha();estado={};verGratis(e.gratis,true);verCompleta(e.completa);abre('exemplo');guarda();vai('res')}catch(x){tx('erro','O exemplo não carregou. Tente de novo.')}});
 
 // Pagamento
-let brick,espera,vez=0;const guardado={ler(){try{return JSON.parse(localStorage.getItem('ias-fase'))}catch{return null}},por(v){try{localStorage.setItem('ias-fase',JSON.stringify(v))}catch{}}};
-function fecha(){vez++;clearTimeout(espera);brick?.unmount?.();brick=null;$('caixa').replaceChildren();tx('pgM','');$('pagar').hidden=false}
+let espera,vez=0;const guardado={ler(){try{return JSON.parse(localStorage.getItem('ias-fase'))}catch{return null}},por(v){try{localStorage.setItem('ias-fase',JSON.stringify(v))}catch{}}};
+function fecha(){vez++;clearTimeout(espera);$('caixa').replaceChildren();tx('pgM','');$('pagar').hidden=false;$('pagar').disabled=false}
 async function liberar(l,link){fecha();verCompleta(l);abre('pago');estado.pago=1;guarda();$('salvar').hidden=!link;if(link)$('link').value=link;vai('pago')}
-async function conferir(p,n=0,v=vez){if(v!==vez)return;try{const r=await api('leitura',p);if(v!==vez)return;if(r.completa){verGratis(r.gratis);return liberar(r.completa,location.origin+location.pathname+'#l-'+p.id+'-'+p.chave)}
-  if(r.status==='rejected'||r.status==='cancelled'){fecha();return tx('pgM','O pagamento não foi aprovado e nada foi liberado. Você pode tentar de novo, com Pix ou outro cartão.')}}catch(x){if(n>4)tx('pgM','Ainda não conseguimos confirmar. Esta página continua tentando.')}
- if(v===vez)espera=setTimeout(()=>conferir(p,n+1,v),n<60?4000:20000)}
-async function cobrar(){const v=++vez,quem=nasc(),num=crypto.randomUUID();$('pagar').hidden=true;tx('pgM','Abrindo o pagamento…');
- try{if(!window.MercadoPago)await js('https://sdk.mercadopago.com/js/v2');if(v!==vez)return;const mp=new MercadoPago(IAS.chave,{locale:'pt-BR'}),d=document.createElement('div');d.id='brick';$('caixa').replaceChildren(d);
-  const b=await mp.bricks().create('payment','brick',{initialization:{amount:IAS.preco},customization:{paymentMethods:{bankTransfer:'all',creditCard:'all',maxInstallments:1},visual:{style:{theme:'dark'}}},callbacks:{
-   onReady:()=>tx('pgM',''),onError:()=>tx('pgM','Confira os dados do pagamento.'),
-   onSubmit:async({formData})=>{let p;try{p=await api('pagar',{nasc:quem,num,pagamento:formData})}catch(x){tx('pgM',x.message);throw x}
-    if(v!==vez)return;if(p.status==='rejected'){fecha();tx('pgM','O pagamento não foi aprovado. Você pode tentar de novo, com Pix ou outro cartão.');return}
-    guardado.por({id:p.id,chave:p.chave});setTimeout(()=>acompanhar(mp,p,v))}}});if(v===vez)brick=b;else b.unmount()}
- catch(x){if(v===vez){fecha();tx('pgM','O pagamento não abriu. Confira a internet e tente de novo.')}}}
-async function acompanhar(mp,p,v){if(v!==vez)return;brick?.unmount?.();brick=null;const d=document.createElement('div');d.id='brick';$('caixa').replaceChildren(d);tx('pgM',p.status==='approved'?'Pagamento aprovado. Abrindo a leitura…':'Assim que o pagamento cair, a leitura abre aqui sozinha.');conferir(p,0,v);
- if(p.status!=='approved'){const b=await mp.bricks().create('statusScreen','brick',{initialization:{paymentId:String(p.id)},customization:{visual:{style:{theme:'dark'}}},callbacks:{onReady(){},onError(){}}});if(v===vez)brick=b;else b.unmount()}}
+// voltou: a pessoa acabou de sair da página do InfinitePay
+async function conferir(p,voltou,n=0,v=vez){if(v!==vez)return;try{const r=await api('leitura',p);if(v!==vez)return;if(r.completa){guardado.por({chave:r.chave});history.replaceState(null,'',location.pathname);tx('erro','');verGratis(r.gratis);return liberar(r.completa,location.origin+location.pathname+'#l-'+r.chave)}}catch{}
+ if(v!==vez)return;if(voltou)tx('erro',n<10?'Confirmando o seu pagamento…':'O pagamento ainda não foi confirmado. Esta página continua conferindo. Se você já pagou, chame no WhatsApp +55 91 98092-7330.');
+ if(voltou||n<30)espera=setTimeout(()=>conferir(p,voltou,n+1,v),n<30?4000:20000)}
+async function cobrar(){if(!IAS.venda){const a=document.createElement('a');a.className='bt';a.target='_blank';a.rel='noopener';a.textContent='Avisem quando abrir';a.href='https://wa.me/5591980927330?text='+encodeURIComponent('Olá! Vi a minha fase e quero a leitura completa de R$ '+IAS.preco+'. Podem me avisar quando o pagamento abrir?');$('pagar').hidden=true;tx('pgM','O pagamento online abre em breve. Fale com a gente no WhatsApp e avisamos você.');$('caixa').replaceChildren(a);return}
+ const v=++vez;clearTimeout(espera);$('pagar').disabled=true;tx('pgM','Abrindo o pagamento…');
+ try{const r=await api('pagar',{nasc:nasc(),num:crypto.randomUUID()});if(v!==vez)return;guardado.por({chave:r.chave});location.assign(r.url)}catch(x){if(v===vez){fecha();tx('pgM',x.message||'O pagamento não abriu. Tente de novo.')}}}
+addEventListener('pageshow',e=>{if(e.persisted){fecha();const g=guardado.ler();if(g?.chave)conferir(g)}});
 $('pagar').addEventListener('click',async()=>{if(!demo)return cobrar();const r=await api('leitura',nasc());liberar(r.completa)});
 $('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);tx('copiar','Link copiado')}catch{$('link').select()}});
 $('fm').addEventListener('submit',async e=>{e.preventDefault();tx('erro','');await carga;
@@ -218,7 +211,7 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();tx('erro','');awa
 const guarda=()=>window.claude?.hot?.snapshot(()=>({d:$('data').value,h:$('hora').value,c:$('cidade').value,sel,ok:estado.ok,pago:estado.pago}));
 $('fm').addEventListener('input',guarda);
 const inicia=s=>{neutro();if(s?.d||s?.c){$('data').value=/^\d{4}-/.test(s.d||'')?brData(s.d):s.d||'';$('hora').value=s.h||'';$('data-roda').value=isoData($('data').value);$('hora-roda').value=horaOk($('hora').value);$('cidade').value=s.c||'';sel=s.sel;estado.ok=s.ok;if(s.ok&&sel)api('fase',nasc()).then(async g=>{verGratis(g);estado={ok:1,pago:demo&&s.pago};if(estado.pago)verCompleta((await api('leitura',nasc())).completa);abre(estado.pago?'pago':'trava')}).catch(()=>{})}
- if(!demo){const m=/^#l-(\d+)-([\w-]+)$/.exec(location.hash),g=m?{id:m[1],chave:m[2]}:guardado.ler();if(g)conferir(g)}};
+ if(!demo){const m=/^#l-([\w-]+)$/.exec(location.hash),q=new URLSearchParams(location.search),l=q.get('l');if(l)conferir({chave:l,t:q.get('transaction_nsu'),s:q.get('slug')},true);else{const g=m?{chave:m[1]}:guardado.ler();if(g?.chave)conferir(g)}}};
 window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
 }</script>
 </body></html>
