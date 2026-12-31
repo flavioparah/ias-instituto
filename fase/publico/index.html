@@ -51,7 +51,7 @@ button:hover,.bt:hover{background:var(--dc)}
 <label class="w cid">Cidade<input id="cidade" type="text" role="combobox" aria-expanded="false" aria-controls="lista" placeholder="Comece a digitar" required><ul id="lista" role="listbox" hidden></ul></label>
 <p id="erro" class="w" role="alert"></p>
 <button class="w">Ver a minha fase</button></form>
-<p class="peq">Saber em que fase você está não custa nada.<span class="venda"> A leitura completa é opcional e custa R$ 19.</span> Use a hora da certidão. Seus dados servem só para o cálculo.</p><button id="exemplo" type="button" class="lk">Ver um exemplo de leitura</button></div>
+<p class="peq">Saber em que fase você está não custa nada.<span class="venda"> A leitura completa da fase é opcional e custa R$ 19.</span> Use a hora da certidão. Seus dados servem só para o cálculo.</p><button id="exemplo" type="button" class="lk">Ver um exemplo de leitura</button></div>
 <div id="dial"></div></div></section>
 
 <style>
@@ -77,15 +77,15 @@ dl{margin:0;display:grid;gap:18px}dt{color:var(--dc);font:500 19px/1.25 Cinzel,G
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.pr s{color:var(--ms);font-size:22px}.pr b{font:600 clamp(40px,7vw,56px)/1.1 Cinzel,Georgia,serif;color:var(--dc)}
 .dz{color:var(--ms);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
 </style>
-<section class="b" id="trava" hidden><div id="cx" class="g"><div class="t"><h2>Agora, a sua leitura</h2>
-<ul><li>O que esta fase pede de você</li><li>As áreas do seu mapa que estão ativadas</li><li>A subfase atual e até quando vai</li><li>O desafio e o que ajuda</li><li>As próximas viradas, com datas</li></ul></div>
-<div class="t"><p class="pr"><b>R$ 19</b><span>pagamento único</span></p><button id="pagar" type="button">Liberar a minha leitura</button><p id="aviso" class="peq"></p><div id="caixa"></div><p id="pgM" role="status"></p></div></div></section>
+<section class="b" id="trava" hidden><div id="cx" class="g"><div class="t"><h2 id="ofT">A leitura completa da sua fase</h2>
+<ul><li id="of1">Onde o planeta da fase está no seu mapa: signo e casa</li><li id="of2">Quais casas e planetas ele aspecta</li><li>O subperíodo atual: qual é, o que muda e até quando vai</li><li>O que a fase pede, o desafio e o que ajuda</li><li>As próximas viradas, com datas</li></ul></div>
+<div class="t"><p class="pr"><b>R$ 19</b><span>pagamento único</span></p><button id="pagar" type="button">Ver a leitura completa da fase</button><p id="aviso" class="peq"></p><div id="caixa"></div><p id="pgM" role="status"></p><button id="exemplo2" class="lk" type="button">Ver um exemplo desta leitura</button></div></div></section>
 
 <div id="pago" tabindex="-1" style="outline:0">
 <section class="b f" id="salvar" hidden><div class="t"><h3>Guarde o link da sua leitura</h3><p>Ele abre a leitura de novo quando você quiser, em qualquer aparelho.</p><input id="link" readonly aria-label="Link da leitura"><button id="copiar" type="button">Copiar o link</button></div></section>
 <section class="b"><div class="t"><h2 id="pT"></h2><p id="fP"></p></div></section>
 
-<section class="b"><div class="g"><div id="mapa"></div><div class="t"><h2>O que está ativado no seu mapa</h2><dl id="cs"></dl></div></div></section>
+<section class="b"><div class="g"><div id="mapa"></div><div class="t"><h2 id="mT"></h2><dl id="cs"></dl></div></div></section>
 
 <section class="b f"><div class="t"><h2 id="sT"></h2><p id="sP"></p><div class="bar"><i id="sB"></i></div><div class="pt"><span id="sA"></span><span id="sZ"></span></div></div>
 <div class="g" style="margin-top:36px;align-items:start"><div class="t"><h3>O desafio</h3><p id="dF"></p><p id="dS"></p></div><div class="t"><h3>O que ajuda</h3><p id="aF"></p><p id="aS"></p></div></div></section>
@@ -173,9 +173,9 @@ function mapa({la,asc,on,casas}){let s='';
 function neutro(){let t=0;dial(CICLO.map(([g,n])=>({g,ini:t,fim:t+=n*ANO})),0,0,null)}
 const larg=(i,v)=>$(i).style.width=v+'%';
 function verGratis(g,ex){$('res').hidden=$('ca').hidden=false;ex?neutro():dial(g.fases,g.nasc,g.agora,g.fases[g.i],g.nome,g.ate);
- tx('ex',ex?'Exemplo de leitura completa, com dados fictícios':g.quem);tx('fT',ex?'Exemplo: '+g.titulo[0].toLowerCase()+g.titulo.slice(1):g.titulo);tx('fI',g.linha);larg('fB',g.pct);tx('fA',g.de);tx('fZ',g.a);tx('ca',g.calculo)}
+ const o=g.nome==='Lua'?'a Lua':g.nome==='Sol'?'o Sol':g.nome;tx('ofT','A leitura completa da fase '+g.titulo.split(' fase ')[1]);tx('of1',`Onde ${o} está no seu mapa: signo e casa`);tx('of2',`Quais casas e planetas ${o} aspecta`);tx('ex',ex?'Exemplo de leitura completa, com dados fictícios':g.quem);tx('fT',ex?'Exemplo: '+g.titulo[0].toLowerCase()+g.titulo.slice(1):g.titulo);tx('fI',g.linha);larg('fB',g.pct);tx('fA',g.de);tx('fZ',g.a);tx('ca',g.calculo)}
 const lin=([b,d,f,cl])=>{const v=document.createElement('div');v.className='li '+cl;for(const[t,x,k]of[['b',b,''],['span',d,'ds'],['span',f,'']]){const e=document.createElement(t);e.textContent=x;e.className=k;v.append(e)}return v};
-function verCompleta(l){mapa(l);tx('pT',l.pede);tx('fP',l.texto);
+function verCompleta(l){mapa(l);tx('pT',l.pede);tx('fP',l.texto);tx('mT',l.tMapa);
  $('cs').replaceChildren(...l.blocos.map(([a,b])=>{const v=document.createElement('div'),t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;v.append(t,d);return v}));
  tx('sT',l.sub.titulo);tx('sP',l.sub.texto);larg('sB',l.sub.pct);tx('sA',l.sub.de);tx('sZ',l.sub.a);
  tx('dF',l.desafio[0]);tx('dS',l.desafio[1]);tx('aF',l.ajuda[0]);tx('aS',l.ajuda[1]);
@@ -184,7 +184,7 @@ function verCompleta(l){mapa(l);tx('pT',l.pede);tx('fP',l.texto);
 const abre=m=>{$('trava').hidden=m!=='trava';$('pago').hidden=m==='trava';$('oferta').hidden=m!=='pago'};
 const vai=i=>{$(i).focus({preventScroll:true});$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const nasc=()=>({data:isoData($('data').value),hora:horaOk($('hora').value),c:sel&&{nome:sel.nome,uf:sel.uf,lat:sel.lat,lon:sel.lon,tz:sel.tz}});
-$('exemplo').addEventListener('click',async()=>{try{const e=await api('exemplo');fecha();estado={};verGratis(e.gratis,true);verCompleta(e.completa);abre('exemplo');guarda();vai('res')}catch(x){tx('erro','O exemplo não carregou. Tente de novo.')}});
+for(const b of['exemplo','exemplo2'])$(b).addEventListener('click',async()=>{try{const e=await api('exemplo');fecha();estado={};verGratis(e.gratis,true);verCompleta(e.completa);abre('exemplo');guarda();vai('res')}catch(x){tx('erro','O exemplo não carregou. Tente de novo.')}});
 
 // Pagamento
 let espera,vez=0;const guardado={ler(){try{return JSON.parse(localStorage.getItem('ias-fase'))}catch{return null}},por(v){try{localStorage.setItem('ias-fase',JSON.stringify(v))}catch{}}};

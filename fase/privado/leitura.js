@@ -15,9 +15,16 @@ function gratis(n){const{c,u,agora,p,fs,at}=base(n),A=P[at.g],o=Ceu.desvio(u,c.t
 function completa(n){const{u,agora,p,fs,at,sb}=base(n),la=Math.floor(p.Asc/30),casa=k=>Ceu.mod(Math.floor(p[k]/30)-la,12)+1,rege=k=>RG.map((r,i)=>r===k?Ceu.mod(i-la,12)+1:0).filter(Boolean).sort((a,b)=>a-b);
  const on={};for(const k of[at.g,sb.g])rege(k).forEach(h=>on[h]=1);for(const k of[at.g,sb.g])on[casa(k)]=2;
  const A=P[at.g],S=P[sb.g],ig=at.g===sb.g,casas={};for(const k in P)casas[k]=casa(k);
- const bloco=(k,q)=>{const h=casa(k),r=rege(k).filter(x=>x!==h);return[`${P[k].nome} na casa ${h}: ${CASAS[h].tema}`,`${q} age principalmente em ${CASAS[h].texto}.`+(r.length?` Também movimenta ${r.map(x=>CASAS[x].tema+' (casa '+x+')').join(' e ')}.`:'')]};
- return{la,asc:SG[la],on,casas,pede:`O que ${A.nome==='Lua'?'a Lua':A.nome==='Sol'?'o Sol':A.nome} pede de você`,texto:A.fase,
- blocos:ig?[bloco(at.g,'A fase e a subfase são do mesmo planeta, e por isso o tema vem dobrado. Ele')]:[bloco(at.g,'A fase'),bloco(sb.g,'A subfase')],
+ const nom=k=>k==='Lu'?'a Lua':k==='So'?'o Sol':P[k].nome,Nom=k=>mai(nom(k)),lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1),sig=k=>Math.floor(p[k]/30),noCasa=h=>Object.keys(P).filter(k=>casa(k)===h);
+ // Aspectos plenos (BPHS): todos olham a 7ª casa; Marte também a 4ª e a 8ª, Júpiter a 5ª e a 9ª, Saturno a 3ª e a 10ª. Para Rāhu e Ketu, só a 7ª.
+ const ASP={Ma:[4,7,8],Ju:[5,7,9],Sa:[3,7,10]},olha=k=>(ASP[k]||[7]).map(a=>Ceu.mod(casa(k)+a-2,12)+1),EX={So:0,Lu:1,Ma:9,Me:5,Ju:3,Ve:11,Sa:6};
+ const forca=k=>!(k in EX)?'':sig(k)===EX[k]?', onde fica exaltado, no auge da expressão':RG[sig(k)]===k?', um signo que ele mesmo rege, e por isso está em casa':sig(k)===(EX[k]+6)%12?', o signo oposto ao da exaltação, onde se expressa com mais esforço':'';
+ const gen=(k,t)=>k==='Lu'?t.replace('exaltado','exaltada').replace('ele mesmo','ela mesma'):t,ele=k=>k==='Lu'?'Ela':'Ele';
+ const bloco=(k,q)=>{const h=casa(k),r=rege(k).filter(x=>x!==h),j=noCasa(h).filter(x=>x!==k),o=olha(k),v=Object.keys(P).filter(x=>x!==k&&o.includes(casa(x))),rec=Object.keys(P).filter(x=>x!==k&&!['Ra','Ke'].includes(x)&&olha(x).includes(h));
+  return[[`${Nom(k)} em ${SG[sig(k)]}, na casa ${h}: ${CASAS[h].tema}`,`No seu mapa, ${nom(k)} está em ${SG[sig(k)]}${gen(k,forca(k))}. ${q} age principalmente em ${CASAS[h].texto}.`+(r.length?` ${ele(k)} também rege ${lista(r.map(x=>`a casa ${x} (${CASAS[x].tema})`))} e movimenta esses assuntos.`:'')+(j.length?` Divide a casa com ${lista(j.map(nom))}, e os temas se misturam.`:'')],
+   [`O que ${nom(k)} aspecta`,`${ele(k)} lança o olhar sobre ${lista(o.map(x=>`a casa ${x} (${CASAS[x].tema})`))}, e a influência da ${k===at.g?'fase':'subfase'} chega até lá.`+(v.length?` Nesse caminho, toca ${lista(v.map(nom))}.`:'')+(rec.length?` E recebe o aspecto ${lista(rec.map(x=>P[x].de))}.`:'')]]};
+ return{la,asc:SG[la],on,casas,pede:`O que ${nom(at.g)} pede de você`,texto:A.fase,
+ tMapa:`${Nom(at.g)} no seu mapa`,blocos:ig?bloco(at.g,'A fase e a subfase são do mesmo planeta, e por isso o tema vem dobrado. Ele'):[...bloco(at.g,'A fase'),...bloco(sb.g,'A subfase')],
  sub:{titulo:ig?`Agora, ${A.nome} em dose dupla`:`Agora, com o tempero ${S.de}`,texto:`Dentro de cada fase há nove subfases. A atual vai até ${mes(sb.fim)} e ${S.tom}`,pct:pct(sb,agora),de:mes(sb.ini),a:mes(sb.fim)},
  desafio:[A.desafio,ig?'':'Na subfase: '+min(S.desafio)],ajuda:[A.ajuda,ig?'':'Na subfase: '+min(S.ajuda)],
  viradas:fs.flatMap(f=>f.sub.map(x=>({...x,nova:x.ini===f.ini}))).filter(x=>x.ini>agora).slice(0,6).map(x=>[P[x.g].nome,x.nova?`começa a fase ${P[x.g].de}`:mai(P[x.g].titulo.replace('Hora de ','')),mc(x.ini),'']),
